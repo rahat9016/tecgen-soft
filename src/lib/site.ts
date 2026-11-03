@@ -25,6 +25,7 @@ export const AGENCY_OPEN_GRAPH = {
   locale: "bn_BD",
 } satisfies Metadata["openGraph"];
 
+
 export function absoluteUrl(path: string) {
   return SITE_URL ? `${SITE_URL}${path}` : undefined;
 }
