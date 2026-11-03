@@ -47,10 +47,13 @@ export default function Hero() {
         <div
           className="absolute inset-0"
           style={{
-            backgroundImage: "radial-gradient(rgba(255,255,255,0.1) 1px, transparent 1px)",
+            backgroundImage:
+              "radial-gradient(rgba(255,255,255,0.1) 1px, transparent 1px)",
             backgroundSize: "26px 26px",
-            maskImage: "radial-gradient(ellipse 65% 55% at 50% 25%, #000 25%, transparent 80%)",
-            WebkitMaskImage: "radial-gradient(ellipse 65% 55% at 50% 25%, #000 25%, transparent 80%)",
+            maskImage:
+              "radial-gradient(ellipse 65% 55% at 50% 25%, #000 25%, transparent 80%)",
+            WebkitMaskImage:
+              "radial-gradient(ellipse 65% 55% at 50% 25%, #000 25%, transparent 80%)",
           }}
         />
 
@@ -62,7 +65,8 @@ export default function Hero() {
                 "linear-gradient(to right, rgba(255,255,255,0.09) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.09) 1px, transparent 1px)",
               backgroundSize: "72px 72px",
               maskImage: "linear-gradient(to top, #000 10%, transparent 85%)",
-              WebkitMaskImage: "linear-gradient(to top, #000 10%, transparent 85%)",
+              WebkitMaskImage:
+                "linear-gradient(to top, #000 10%, transparent 85%)",
             }}
           />
         </div>
@@ -72,9 +76,17 @@ export default function Hero() {
       </motion.div>
 
       {/* fine grain texture for a premium, non-flat feel */}
-      <svg className="pointer-events-none absolute inset-0 h-full w-full opacity-[0.04]" aria-hidden="true">
+      <svg
+        className="pointer-events-none absolute inset-0 h-full w-full opacity-[0.04]"
+        aria-hidden="true"
+      >
         <filter id="agency-noise">
-          <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch" />
+          <feTurbulence
+            type="fractalNoise"
+            baseFrequency="0.9"
+            numOctaves="2"
+            stitchTiles="stitch"
+          />
         </filter>
         <rect width="100%" height="100%" filter="url(#agency-noise)" />
       </svg>
@@ -102,7 +114,13 @@ export default function Hero() {
                   preserveAspectRatio="none"
                   aria-hidden="true"
                 >
-                  <path d="M2 9 C 60 2, 140 2, 198 7" stroke="currentColor" strokeWidth="3.5" fill="none" strokeLinecap="round" />
+                  <path
+                    d="M2 9 C 60 2, 140 2, 198 7"
+                    stroke="currentColor"
+                    strokeWidth="3.5"
+                    fill="none"
+                    strokeLinecap="round"
+                  />
                 </svg>
               </span>
             </span>
@@ -113,10 +131,14 @@ export default function Hero() {
           variants={item}
           className="mx-auto mt-5 max-w-3xl text-center text-sm font-medium text-balance leading-6 text-neutral-400 sm:mt-8"
         >
-          আপনার ব্যবসাকে দ্রুত বড় করতে এবং সঠিক উপায়ে পরিচালনা করতে নিয়ে নিন আমাদের আধুনিক সফটওয়্যার।
+          আপনার ব্যবসাকে দ্রুত বড় করতে এবং সঠিক উপায়ে পরিচালনা করতে নিয়ে নিন
+          আমাদের আধুনিক সফটওয়্যার।
         </motion.p>
 
-        <motion.div variants={item} className="mt-8 flex flex-wrap justify-center gap-3 sm:mt-10">
+        <motion.div
+          variants={item}
+          className="mt-8 flex flex-wrap justify-center gap-3 sm:mt-10"
+        >
           <Link
             href="#solutions"
             className="group inline-flex h-13 items-center gap-2 rounded-xl bg-[#3D2EF9] px-7 text-sm font-medium text-white shadow-[0_0_0_1px_rgba(255,255,255,0.1)_inset,0_18px_40px_-10px_rgba(61,46,249,0.7)] transition hover:-translate-y-0.5 hover:bg-[#4d3ffa] hover:shadow-[0_0_0_1px_rgba(255,255,255,0.14)_inset,0_24px_48px_-10px_rgba(61,46,249,0.85)]"
@@ -133,14 +155,21 @@ export default function Hero() {
         </motion.div>
 
         {/* project showcase — fanned browser frames that bleed into the next section (desktop/tablet only) */}
-        <motion.div variants={item} className="relative mx-auto mt-20 hidden min-h-0 w-full max-w-6xl flex-1 md:block lg:mt-24">
+        <motion.div
+          variants={item}
+          className="relative mx-auto mt-20 hidden min-h-0 w-full max-w-6xl flex-1 md:block lg:mt-24"
+        >
           <div className="agency-blob-pulse pointer-events-none absolute top-1/3 left-1/2 h-72 w-[70%] -translate-x-1/2 rounded-full bg-white/[0.08] blur-[110px]" />
 
           <div className="relative h-full">
             <div className="absolute top-12 left-0 hidden w-[44%] origin-bottom-right -rotate-6 opacity-80 md:block">
               <motion.div
                 animate={{ y: [0, -8, 0] }}
-                transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}
+                transition={{
+                  duration: 7,
+                  repeat: Infinity,
+                  ease: "easeInOut",
+                }}
               >
                 <BrowserFrame
                   title="GadgetHub — Gadget E-commerce"
@@ -152,7 +181,12 @@ export default function Hero() {
             <div className="absolute top-12 right-0 hidden w-[44%] origin-bottom-left rotate-6 opacity-80 md:block">
               <motion.div
                 animate={{ y: [0, -8, 0] }}
-                transition={{ duration: 7, repeat: Infinity, ease: "easeInOut", delay: 1.2 }}
+                transition={{
+                  duration: 7,
+                  repeat: Infinity,
+                  ease: "easeInOut",
+                  delay: 1.2,
+                }}
               >
                 <BrowserFrame
                   title="TurfHub — Turf Booking"
@@ -170,6 +204,7 @@ export default function Hero() {
               <BrowserFrame
                 title="TripWave — Hotel Booking Management"
                 src="/solutions/hotel-booking-desktop.webp"
+                priorityMedia="(min-width: 768px)"
                 className="border-white/10 shadow-[0_40px_80px_-20px_rgba(0,0,0,0.7)] ring-1 ring-white/20"
               />
             </motion.div>

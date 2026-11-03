@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { Menu, MessageCircle, X } from "lucide-react";
-import logo from "@/public/logo_2.png";
+import logo from "@/public/tecgen-logo.png";
 
 const navLinks = [
   { href: "/#solutions", label: "Solutions" },
@@ -16,7 +16,11 @@ const navLinks = [
 ];
 
 /** `overlay`: start fully transparent over a dark hero and turn into glass once the page scrolls. */
-export default function AgencyHeader({ overlay = false }: { overlay?: boolean }) {
+export default function AgencyHeader({
+  overlay = false,
+}: {
+  overlay?: boolean;
+}) {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const solid = !overlay || scrolled || open;
@@ -29,13 +33,25 @@ export default function AgencyHeader({ overlay = false }: { overlay?: boolean })
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  // Escape closes the mobile menu
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open]);
+
   return (
     <header className="fixed inset-x-0 top-0 z-50 pt-3">
       {/* same container as the page sections, so the bar lines up with their edges */}
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div
           className={`flex h-14 items-center justify-between rounded-2xl border pr-2 pl-4 transition-all duration-300 sm:pl-5 ${
-            !solid ? "border-transparent" : overlay ? "glass-strong bg-black/60" : "glass-strong bg-black/85"
+            !solid
+              ? "border-transparent"
+              : overlay
+                ? "glass-strong bg-black/60"
+                : "glass-strong bg-black/85"
           }`}
         >
           <Link
@@ -46,9 +62,7 @@ export default function AgencyHeader({ overlay = false }: { overlay?: boolean })
             <Image
               src={logo}
               alt="Tecgen Soft"
-              width={40}
-              height={40}
-              priority
+              loading="eager"
               className="h-8 w-auto object-contain"
             />
             <span className="text-lg font-bold whitespace-nowrap">
@@ -57,7 +71,7 @@ export default function AgencyHeader({ overlay = false }: { overlay?: boolean })
             </span>
           </Link>
 
-          <nav className="hidden items-center gap-1 lg:flex">
+          <nav aria-label="Main" className="hidden items-center gap-1 lg:flex">
             {navLinks.map((link) => (
               <Link
                 key={link.label}
@@ -83,6 +97,7 @@ export default function AgencyHeader({ overlay = false }: { overlay?: boolean })
               onClick={() => setOpen((v) => !v)}
               aria-label={open ? "Close menu" : "Open menu"}
               aria-expanded={open}
+              aria-controls="agency-mobile-nav"
               className="inline-flex size-10 items-center justify-center rounded-xl text-neutral-200 transition hover:bg-white/10 lg:hidden"
             >
               {open ? <X className="size-5" /> : <Menu className="size-5" />}
@@ -91,7 +106,11 @@ export default function AgencyHeader({ overlay = false }: { overlay?: boolean })
         </div>
 
         {open && (
-          <nav className="glass-strong mt-2 rounded-2xl bg-black/75 p-2 lg:hidden">
+          <nav
+            id="agency-mobile-nav"
+            aria-label="Main"
+            className="glass-strong mt-2 rounded-2xl bg-black/75 p-2 lg:hidden"
+          >
             <ul className="flex flex-col gap-1">
               {navLinks.map((link) => (
                 <li key={link.label}>

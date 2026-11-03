@@ -21,12 +21,16 @@ npm run dev          # http://localhost:3000
 Environment variables (see `.env*`): `NEXT_PUBLIC_API_BASE_URL`, `NEXT_PUBLIC_BASE_URL`,
 `NEXT_PUBLIC_APPOINTMENT_URL`, `NEXT_PUBLIC_REPORT_URL`.
 
+`NEXT_PUBLIC_BASE_URL` is the public origin of the deployed site (e.g. `https://example.com`, no trailing
+slash). It is read at build time for canonical URLs, Open Graph URLs, `sitemap.xml` and JSON-LD; without
+it the sitemap is empty and URLs stay relative.
+
 ## Which route opens which app
 
 | URL prefix | App | Data source | Code |
 | --- | --- | --- | --- |
-| `/` | **Agency website** (Tecgen Soft) | Static content | `src/app/page.tsx`, `src/components/agency` |
-| `/solutions/[slug]`, `/work/[slug]` | Agency — solution & portfolio pages | `src/lib/solutions.ts`, `src/lib/projects.ts` | `src/app/solutions`, `src/app/work` |
+| `/` | **Agency website** (Tecgen Soft) | Static content | `src/app/(agency)/page.tsx`, `src/components/agency` |
+| `/solutions/[slug]`, `/work/[slug]` | Agency — solution & portfolio pages | `src/lib/solutions.ts`, `src/lib/projects.ts` | `src/app/(agency)/solutions`, `src/app/(agency)/work` |
 | `/gadgets` | **Gadget store** (gadgethub) — customer shop | Browser localStorage (demo) | `src/app/(gadgets)/gadgets/(store)`, `src/components/gadgets` |
 | `/gadgets/admin` | **Gadget store admin panel** | Browser localStorage (demo) | `src/app/(gadgets)/gadgets/admin`, `src/components/gadgets/admin` |
 | `/ecommerce` | **Fashion e-commerce demo** (FitStore) | Static data + Redux cart | `src/app/(ecommerce)`, `src/components/store` |
@@ -43,8 +47,12 @@ don't appear in the URL. `src/app/_hospital-backup` is a private folder (undersc
 | Route | Page |
 | --- | --- |
 | `/` | Home: hero, portfolio, solutions, process, about, testimonials, FAQ, contact |
-| `/solutions/ecommerce` · `/solutions/hotel-booking` · `/solutions/business-website` · `/solutions/restaurant` | Solution detail pages |
+| `/solutions/hotel-booking` · `/solutions/gadget-ecommerce` · `/solutions/ecommerce` · `/solutions/turf-booking` | Solution detail pages |
 | `/work/ecommerce-demo` · `/work/hotel-booking-demo` | Portfolio case studies (link to the live demos) |
+
+SEO: titles use the `%s | Tecgen Soft` template from `src/app/(agency)/layout.tsx`; `src/app/robots.ts`
+and `src/app/sitemap.ts` list what crawlers may index. The demo apps below are `noindex, follow` (set in
+their group layouts) because they show sample businesses.
 
 ## Gadget store — customer side (`/gadgets`)
 

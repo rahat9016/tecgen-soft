@@ -395,6 +395,29 @@ section[id] {
 }
 
 /* =========================
+   AGENCY FAQ (<details>)
+   same 0.2s slide as the old accordion where the browser supports
+   ::details-content; elsewhere it simply opens and closes
+========================= */
+@media (prefers-reduced-motion: no-preference) {
+  .faq-item {
+    interpolate-size: allow-keywords;
+  }
+
+  .faq-item::details-content {
+    block-size: 0;
+    overflow: hidden;
+    transition:
+      block-size 0.2s ease-out,
+      content-visibility 0.2s ease-out allow-discrete;
+  }
+
+  .faq-item[open]::details-content {
+    block-size: auto;
+  }
+}
+
+/* =========================
    BENGALI TYPOGRAPHY
    Bengali conjuncts/matras need extra line-height to stay readable
 ========================= */

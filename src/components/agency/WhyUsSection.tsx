@@ -1,10 +1,25 @@
 import Link from "next/link";
-import { ArrowRight, Check, LayoutDashboard, MonitorPlay, Package, ShieldCheck, Zap } from "lucide-react";
+import {
+  ArrowRight,
+  Check,
+  LayoutDashboard,
+  MonitorPlay,
+  Package,
+  ShieldCheck,
+  Zap,
+} from "lucide-react";
 
 import Reveal from "@/src/components/agency/Reveal";
 import { StaggerGrid, StaggerItem } from "@/src/components/agency/StaggerGrid";
 
-const included = ["Hosting", "SSL", "Updates", "Bug fix", "Support", "Domain setup"];
+const included = [
+  "Hosting",
+  "SSL",
+  "Updates",
+  "Bug fix",
+  "Support",
+  "Domain setup",
+];
 
 const iconTile =
   "flex size-11 items-center justify-center rounded-xl border border-indigo-300/20 bg-indigo-500/15 text-indigo-200";
@@ -28,7 +43,8 @@ export default function WhyUsSection() {
             </span>
           </h2>
           <p className="mt-4 text-base leading-relaxed text-neutral-400">
-            আপনার ব্যবসার কাজগুলোকে সহজ, দ্রুত এবং আধুনিক করতে দরকারি সব টুলস পাবেন এক সফটওয়্যারেই।
+            আপনার ব্যবসার কাজগুলোকে সহজ, দ্রুত এবং আধুনিক করতে দরকারি সব টুলস
+            পাবেন এক সফটওয়্যারেই।
           </p>
         </Reveal>
 
@@ -45,10 +61,12 @@ export default function WhyUsSection() {
                   ৳৮৯৯/মাস থেকে
                 </span>
               </div>
-              <h3 className="mt-5 text-xl font-semibold text-white sm:text-2xl">সবকিছু একটাই মাসিক fee-তে</h3>
+              <h3 className="mt-5 text-xl font-semibold text-white sm:text-2xl">
+                সবকিছু একটাই মাসিক fee-তে
+              </h3>
               <p className="mt-2 max-w-lg text-sm leading-relaxed text-neutral-400">
-                আলাদা করে hosting কেনা, server চালানো বা developer খোঁজার দরকার নেই — website চালাতে যা লাগে সব
-                subscription-এর মধ্যেই।
+                আলাদা করে hosting কেনা, server চালানো বা developer খোঁজার দরকার
+                নেই — website চালাতে যা লাগে সব subscription-এর মধ্যেই।
               </p>
               <ul className="mt-6 flex flex-wrap gap-2 md:mt-auto md:pt-6">
                 {included.map((item) => (
@@ -72,9 +90,12 @@ export default function WhyUsSection() {
             <p className="mt-6 bg-linear-to-r from-indigo-300 via-[#8F87FF] to-indigo-400 bg-clip-text text-6xl leading-none font-bold text-transparent">
               ১ <span className="text-3xl">দিনে</span>
             </p>
-            <h3 className="mt-2 text-lg font-semibold text-white">website চালু</h3>
+            <h3 className="mt-2 text-lg font-semibold text-white">
+              website চালু
+            </h3>
             <p className="mt-2 text-sm leading-relaxed text-neutral-400">
-              Product আগে থেকেই তৈরি — শুরু থেকে বানাতে হয় না, তাই অপেক্ষাও নেই।
+              Product আগে থেকেই তৈরি — শুরু থেকে বানাতে হয় না, তাই অপেক্ষাও
+              নেই।
             </p>
           </StaggerItem>
 
@@ -83,9 +104,12 @@ export default function WhyUsSection() {
             <span className={iconTile}>
               <MonitorPlay className="size-5" />
             </span>
-            <h3 className="mt-5 text-lg font-semibold text-white">কেনার আগে real demo</h3>
+            <h3 className="mt-5 text-lg font-semibold text-white">
+              কেনার আগে real demo
+            </h3>
             <p className="mt-2 text-sm leading-relaxed text-neutral-400">
-              Screenshot না — আসল website নিজে চালিয়ে দেখুন, তারপর সিদ্ধান্ত নিন।
+              Screenshot না — আসল website নিজে চালিয়ে দেখুন, তারপর সিদ্ধান্ত
+              নিন।
             </p>
             <Link
               href="#work"
@@ -101,9 +125,12 @@ export default function WhyUsSection() {
             <span className={iconTile}>
               <LayoutDashboard className="size-5" />
             </span>
-            <h3 className="mt-5 text-lg font-semibold text-white">নিজেই সব manage করুন</h3>
+            <h3 className="mt-5 text-lg font-semibold text-white">
+              নিজেই সব manage করুন
+            </h3>
             <p className="mt-2 text-sm leading-relaxed text-neutral-400">
-              Product, order, booking — সহজ admin dashboard থেকে নিজেই update করুন, developer লাগবে না।
+              Product, order, booking — সহজ admin dashboard থেকে নিজেই update
+              করুন, developer লাগবে না।
             </p>
           </StaggerItem>
 
@@ -112,9 +139,12 @@ export default function WhyUsSection() {
             <span className={iconTile}>
               <ShieldCheck className="size-5" />
             </span>
-            <h3 className="mt-5 text-lg font-semibold text-white">কোনো ঝুঁকি নেই</h3>
+            <h3 className="mt-5 text-lg font-semibold text-white">
+              কোনো ঝুঁকি নেই
+            </h3>
             <p className="mt-2 text-sm leading-relaxed text-neutral-400">
-              Website live হওয়ার পর payment শুরু, আর যেকোনো মাসে cancel — কোনো চুক্তির বাঁধন নেই।
+              Website live হওয়ার পর payment শুরু, আর যেকোনো মাসে cancel — কোনো
+              চুক্তির বাঁধন নেই।
             </p>
           </StaggerItem>
         </StaggerGrid>

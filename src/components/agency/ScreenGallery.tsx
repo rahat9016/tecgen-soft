@@ -1,28 +1,49 @@
 "use client";
 
 import { AnimatePresence, motion } from "framer-motion";
-import { ChevronLeft, ChevronRight, LayoutDashboard, Store } from "lucide-react";
+import {
+  ChevronLeft,
+  ChevronRight,
+  LayoutDashboard,
+  Store,
+} from "lucide-react";
 import Image from "next/image";
 import { useState } from "react";
 
 import type { Screen } from "@/src/lib/solutions";
 
 const groups = [
-  { key: "customer", label: "Customer website", short: "Customer", icon: Store },
+  {
+    key: "customer",
+    label: "Customer website",
+    short: "Customer",
+    icon: Store,
+  },
   { key: "admin", label: "Admin panel", short: "Admin", icon: LayoutDashboard },
 ] as const;
 
 /** Every page of the demo — pick customer side or admin side, then step through the screens. */
-export default function ScreenGallery({ screens, name }: { screens: Screen[]; name: string }) {
-  const available = groups.filter((g) => screens.some((s) => s.group === g.key));
-  const [group, setGroup] = useState<Screen["group"]>(available[0]?.key ?? "customer");
+export default function ScreenGallery({
+  screens,
+  name,
+}: {
+  screens: Screen[];
+  name: string;
+}) {
+  const available = groups.filter((g) =>
+    screens.some((s) => s.group === g.key)
+  );
+  const [group, setGroup] = useState<Screen["group"]>(
+    available[0]?.key ?? "customer"
+  );
   const [index, setIndex] = useState(0);
 
   const list = screens.filter((s) => s.group === group);
   const current = list[index];
   if (!current) return null;
 
-  const go = (step: number) => setIndex((i) => (i + step + list.length) % list.length);
+  const go = (step: number) =>
+    setIndex((i) => (i + step + list.length) % list.length);
   const switchGroup = (key: Screen["group"]) => {
     setGroup(key);
     setIndex(0);
@@ -43,7 +64,9 @@ export default function ScreenGallery({ screens, name }: { screens: Screen[]; na
                   aria-pressed={active}
                   onClick={() => switchGroup(key)}
                   className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-medium whitespace-nowrap transition sm:px-5 ${
-                    active ? "bg-white text-[#0a0a0a]" : "text-neutral-300 hover:bg-white/8 hover:text-white"
+                    active
+                      ? "bg-white text-[#0a0a0a]"
+                      : "text-neutral-300 hover:bg-white/8 hover:text-white"
                   }`}
                 >
                   <Icon className="size-4" />
@@ -51,7 +74,9 @@ export default function ScreenGallery({ screens, name }: { screens: Screen[]; na
                   <span className="hidden sm:inline">{label}</span>
                   <span
                     className={`rounded-full px-1.5 text-[11px] tabular-nums ${
-                      active ? "bg-black/10 text-neutral-700" : "bg-white/10 text-neutral-400"
+                      active
+                        ? "bg-black/10 text-neutral-700"
+                        : "bg-white/10 text-neutral-400"
                     }`}
                   >
                     {count}
@@ -81,7 +106,13 @@ export default function ScreenGallery({ screens, name }: { screens: Screen[]; na
                   }`}
                 >
                   <span className="relative aspect-16/10 w-16 shrink-0 overflow-hidden rounded-md border border-white/10">
-                    <Image src={s.src} alt="" fill sizes="64px" className="object-cover object-top" />
+                    <Image
+                      src={s.src}
+                      alt=""
+                      fill
+                      sizes="64px"
+                      className="object-cover object-top"
+                    />
                   </span>
                   <span className="min-w-0">
                     <span className="block text-[11px] text-neutral-500 tabular-nums">
@@ -139,8 +170,12 @@ export default function ScreenGallery({ screens, name }: { screens: Screen[]; na
               <p className="text-xs text-neutral-500 tabular-nums">
                 {index + 1} / {list.length}
               </p>
-              <h3 className="mt-0.5 text-base font-semibold text-white">{current.title}</h3>
-              <p className="text-bn mt-0.5 text-[15px] text-neutral-400">{current.desc}</p>
+              <h3 className="mt-0.5 text-base font-semibold text-white">
+                {current.title}
+              </h3>
+              <p className="text-bn mt-0.5 text-[15px] text-neutral-400">
+                {current.desc}
+              </p>
             </div>
             {list.length > 1 && (
               <div className="flex shrink-0 gap-2 pt-1">

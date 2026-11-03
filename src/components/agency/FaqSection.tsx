@@ -1,9 +1,6 @@
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from "@/src/components/ui/accordion";
+import { ChevronDownIcon } from "lucide-react";
+
+import JsonLd from "@/src/components/agency/JsonLd";
 import Reveal from "@/src/components/agency/Reveal";
 
 const faqs = [
@@ -73,9 +70,29 @@ const faqs = [
   },
 ];
 
+const faqJsonLd = {
+  "@type": "FAQPage",
+  mainEntity: faqs.map(({ q, a }) => ({
+    "@type": "Question",
+    name: q,
+    acceptedAnswer: { "@type": "Answer", text: a },
+  })),
+};
+
+const columns = [
+  faqs.slice(0, Math.ceil(faqs.length / 2)),
+  faqs.slice(Math.ceil(faqs.length / 2)),
+];
+
+// Native <details> rather than a JS accordion, so every answer is in the server HTML for crawlers.
+// A shared `name` per column keeps one answer open at a time, like the single-mode accordion did.
 export default function FaqSection() {
   return (
-    <section id="faq" className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14 md:py-18 lg:px-8">
+    <section
+      id="faq"
+      className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14 md:py-18 lg:px-8"
+    >
+      <JsonLd data={faqJsonLd} />
       <Reveal className="mx-auto max-w-2xl text-center">
         <h2 className="text-3xl font-semibold tracking-tight text-white sm:text-4xl">
           আপনার মনে থাকা{" "}
@@ -84,29 +101,36 @@ export default function FaqSection() {
           </span>
         </h2>
         <p className="mt-3 text-base text-neutral-400">
-          সফটওয়্যার কেনা, সেটআপ এবং সাপোর্ট সম্পর্কিত আপনার যেকোনো প্রশ্নের উত্তর এখানে পাবেন।
+          সফটওয়্যার কেনা, সেটআপ এবং সাপোর্ট সম্পর্কিত আপনার যেকোনো প্রশ্নের
+          উত্তর এখানে পাবেন।
         </p>
       </Reveal>
 
       <div className="mt-8 grid items-start gap-4 sm:mt-10 lg:grid-cols-2 lg:gap-6">
-        {[faqs.slice(0, Math.ceil(faqs.length / 2)), faqs.slice(Math.ceil(faqs.length / 2))].map((column, col) => (
+        {columns.map((column, col) => (
           <Reveal
             key={col}
             delay={0.1 + col * 0.05}
             className="glass rounded-2xl px-5 sm:px-7"
           >
-            <Accordion type="single" collapsible>
-              {column.map((faq) => (
-                <AccordionItem key={faq.q} value={faq.q} className="border-white/10 last:border-b-0">
-                  <AccordionTrigger className="py-4 text-left sm:py-5 text-base font-semibold text-white hover:text-indigo-300 hover:no-underline data-[state=open]:text-indigo-200 [&>svg]:text-neutral-400">
-                    {faq.q}
-                  </AccordionTrigger>
-                  <AccordionContent className="text-bn text-sm leading-relaxed text-neutral-300">
-                    {faq.a}
-                  </AccordionContent>
-                </AccordionItem>
-              ))}
-            </Accordion>
+            {column.map((faq) => (
+              <details
+                key={faq.q}
+                name={`faq-${col}`}
+                className="faq-item group border-b border-white/10 last:border-b-0"
+              >
+                <summary className="flex cursor-pointer list-none items-start justify-between gap-4 rounded-md py-4 text-left text-base font-semibold text-white transition-all outline-none group-open:text-indigo-200 hover:text-indigo-300 focus-visible:ring-[3px] focus-visible:ring-ring/50 sm:py-5 [&::-webkit-details-marker]:hidden">
+                  <h3>{faq.q}</h3>
+                  <ChevronDownIcon
+                    aria-hidden="true"
+                    className="pointer-events-none size-4 shrink-0 translate-y-0.5 text-neutral-400 transition-transform duration-200 group-open:rotate-180"
+                  />
+                </summary>
+                <p className="text-bn pb-4 text-sm leading-relaxed text-neutral-300">
+                  {faq.a}
+                </p>
+              </details>
+            ))}
           </Reveal>
         ))}
       </div>

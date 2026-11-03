@@ -4,9 +4,16 @@ import { ArrowRight, MessageCircle } from "lucide-react";
 
 import Reveal from "@/src/components/agency/Reveal";
 
-const screens = ["hotel-booking", "gadget-ecommerce", "ecommerce", "turf-booking"];
+const screens = [
+  "hotel-booking",
+  "gadget-ecommerce",
+  "ecommerce",
+  "turf-booking",
+];
 // three rows, each starting on a different product so the wall doesn't look tiled
-const wall = [0, 1, 2].flatMap((row) => screens.map((_, i) => screens[(i + row) % screens.length]));
+const wall = [0, 1, 2].flatMap((row) =>
+  screens.map((_, i) => screens[(i + row) % screens.length])
+);
 
 // No real client testimonials yet. Per trust policy, never fabricate quotes —
 // this banner points people at the live demos instead; swap in real testimonials once they exist.
@@ -16,10 +23,16 @@ export default function TestimonialsSection() {
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Reveal className="glass relative overflow-hidden rounded-3xl px-5 py-10 text-center sm:px-12 sm:py-20">
           {/* backdrop: a tilted wall of the real product screens, darkened toward the centre */}
-          <div aria-hidden="true" className="pointer-events-none absolute inset-0">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0"
+          >
             <div className="absolute -inset-x-1/4 -inset-y-full grid -rotate-8 grid-cols-4 content-center gap-4 opacity-45">
               {wall.map((slug, i) => (
-                <div key={i} className="relative aspect-16/10 overflow-hidden rounded-xl border border-white/10">
+                <div
+                  key={i}
+                  className="relative aspect-16/10 overflow-hidden rounded-xl border border-white/10"
+                >
                   <Image
                     src={`/solutions/${slug}-desktop.webp`}
                     alt=""
@@ -50,7 +63,8 @@ export default function TestimonialsSection() {
               ব্যবহার করে দেখুন
             </h2>
             <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-neutral-300">
-              আপনার বিজনেসের জন্য কোনটা সবচেয়ে সেরা হবে, তা নিজেই পরখ করে নিন কোনো ঝামেলা ছাড়াই।
+              আপনার বিজনেসের জন্য কোনটা সবচেয়ে সেরা হবে, তা নিজেই পরখ করে নিন
+              কোনো ঝামেলা ছাড়াই।
             </p>
 
             <div className="mt-8 flex flex-wrap justify-center gap-3">

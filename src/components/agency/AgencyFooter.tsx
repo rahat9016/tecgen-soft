@@ -1,7 +1,14 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUp, Facebook, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
-import logo from "@/public/logo_2.png";
+import {
+  ArrowUp,
+  Facebook,
+  Mail,
+  MapPin,
+  MessageCircle,
+  Phone,
+} from "lucide-react";
+import logo from "@/public/tecgen-logo.png";
 import { CONTACT } from "@/src/lib/contact";
 import { SOLUTIONS } from "@/src/lib/solutions";
 
@@ -21,7 +28,8 @@ const socials = [
   { icon: Phone, label: "Call", href: CONTACT.phoneHref },
 ];
 
-const heading = "text-xs font-semibold tracking-wider text-neutral-500 uppercase";
+const heading =
+  "text-xs font-semibold tracking-wider text-neutral-500 uppercase";
 const link = "text-sm text-neutral-300 transition hover:text-white";
 
 export default function AgencyFooter() {
@@ -35,14 +43,19 @@ export default function AgencyFooter() {
           {/* brand */}
           <div>
             <Link href="/" className="flex items-center gap-2">
-              <Image src={logo} alt="Tecgen Soft" width={40} height={40} className="h-9 w-auto object-contain" />
+              <Image
+                src={logo}
+                alt="Tecgen Soft"
+                className="h-9 w-auto object-contain"
+              />
               <span className="text-lg font-bold">
-                <span className="text-white">Tecgen</span> <span className="text-[#8F87FF]">Soft</span>
+                <span className="text-white">Tecgen</span>{" "}
+                <span className="text-[#8F87FF]">Soft</span>
               </span>
             </Link>
             <p className="mt-4 max-w-xs text-sm leading-relaxed text-neutral-400">
-              Hotel, e-commerce ও turf business-এর জন্য ready-made software — সহজ মাসিক subscription-এ, hosting ও
-              support সহ।
+              Hotel, e-commerce ও turf business-এর জন্য ready-made software —
+              সহজ মাসিক subscription-এ, hosting ও support সহ।
             </p>
             <div className="mt-6 flex gap-2.5">
               {socials.map(({ icon: Icon, label, href }) => (
@@ -51,7 +64,9 @@ export default function AgencyFooter() {
                   href={href}
                   aria-label={label}
                   target={href.startsWith("http") ? "_blank" : undefined}
-                  rel={href.startsWith("http") ? "noopener noreferrer" : undefined}
+                  rel={
+                    href.startsWith("http") ? "noopener noreferrer" : undefined
+                  }
                   className="flex size-10 items-center justify-center rounded-xl border border-white/10 bg-white/[0.05] text-neutral-300 transition hover:-translate-y-0.5 hover:border-transparent hover:bg-[#3D2EF9] hover:text-white"
                 >
                   <Icon className="size-4" />
@@ -62,14 +77,22 @@ export default function AgencyFooter() {
 
           {/* products */}
           <div>
-            <h4 className={heading}>Products</h4>
+            <h2 className={heading}>Products</h2>
             <ul className="mt-4 space-y-3">
               {SOLUTIONS.map(({ slug, name, price }) => (
                 <li key={slug}>
-                  <Link href={`/solutions/${slug}`} className="group flex items-baseline justify-between gap-3">
-                    <span className={`${link} group-hover:text-white`}>{name}</span>
+                  <Link
+                    href={`/solutions/${slug}`}
+                    className="group flex items-baseline justify-between gap-3"
+                  >
+                    <span className={`${link} group-hover:text-white`}>
+                      {name}
+                    </span>
                     <span className="shrink-0 text-xs text-neutral-500">
-                      <span className="font-semibold text-indigo-300">{price}</span>/মাস
+                      <span className="font-semibold text-indigo-300">
+                        {price}
+                      </span>
+                      /মাস
                     </span>
                   </Link>
                 </li>
@@ -79,7 +102,7 @@ export default function AgencyFooter() {
 
           {/* company */}
           <div>
-            <h4 className={heading}>Company</h4>
+            <h2 className={heading}>Company</h2>
             <ul className="mt-4 space-y-3">
               {companyLinks.map(({ href, label }) => (
                 <li key={label}>
@@ -93,7 +116,7 @@ export default function AgencyFooter() {
 
           {/* contact */}
           <div>
-            <h4 className={heading}>Contact</h4>
+            <h2 className={heading}>Contact</h2>
             <ul className="mt-4 space-y-3 text-sm text-neutral-300">
               <li className="flex items-center gap-2.5">
                 <Phone className="size-4 shrink-0 text-indigo-300" />
@@ -109,7 +132,12 @@ export default function AgencyFooter() {
               </li>
               <li className="flex items-center gap-2.5">
                 <MessageCircle className="size-4 shrink-0 text-indigo-300" />
-                <a href={CONTACT.whatsappHref} className={link} target="_blank" rel="noopener noreferrer">
+                <a
+                  href={CONTACT.whatsappHref}
+                  className={link}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
                   WhatsApp / Messenger
                 </a>
               </li>
@@ -122,9 +150,11 @@ export default function AgencyFooter() {
         </div>
 
         <div className="mt-6 flex flex-col items-center justify-between gap-3 px-2 sm:mt-8 sm:flex-row">
-          <p className="text-xs text-neutral-500">© {new Date().getFullYear()} Tecgen Soft. All rights reserved.</p>
+          <p className="text-xs text-neutral-500">
+            © {new Date().getFullYear()} Tecgen Soft. All rights reserved.
+          </p>
           <a
-            href="#"
+            href="#top"
             className="group inline-flex items-center gap-1.5 text-xs text-neutral-500 transition hover:text-white"
           >
             Back to top

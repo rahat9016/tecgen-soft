@@ -1,6 +1,13 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Hotel, Shirt, Smartphone, Trophy, type LucideIcon } from "lucide-react";
+import {
+  ArrowRight,
+  Hotel,
+  Shirt,
+  Smartphone,
+  Trophy,
+  type LucideIcon,
+} from "lucide-react";
 
 import Reveal from "@/src/components/agency/Reveal";
 import { StaggerGrid, StaggerItem } from "@/src/components/agency/StaggerGrid";
@@ -57,7 +64,12 @@ const solutions = [
     name: "Turf Booking",
     bn: "ফুটবল টার্ফ, ক্রিকেট নেট ও indoor court — live slot booking",
     price: "৳৮৯৯",
-    features: ["Live Slot Schedule", "Advance Payment (bKash/Nagad)", "Admin Dashboard", "Custom Logo, Color ও Design"],
+    features: [
+      "Live Slot Schedule",
+      "Advance Payment (bKash/Nagad)",
+      "Admin Dashboard",
+      "Custom Logo, Color ও Design",
+    ],
     href: "/solutions/turf-booking",
     preview: "/solutions/turf-booking",
     accent: "from-emerald-400 to-green-600",
@@ -78,7 +90,9 @@ function DevicePreview({
 }) {
   return (
     <div className="relative -mx-6 -mt-6 mb-5 aspect-16/11 overflow-hidden rounded-t-2xl border-b border-white/10">
-      <div className={`absolute inset-0 bg-linear-to-br ${accent} opacity-25`} />
+      <div
+        className={`absolute inset-0 bg-linear-to-br ${accent} opacity-25`}
+      />
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(255,255,255,0.12),transparent_60%)]" />
 
       {/* desktop browser */}
@@ -136,61 +150,91 @@ export default function SolutionsSection() {
             </span>
           </h2>
           <p className="mt-3 text-base text-neutral-400">
-            ই-কমার্স, হোটেল কিংবা টার্ফ—যেকোনো ব্যবসার জন্যই রয়েছে আমাদের রেডি সলিউশন।
+            ই-কমার্স, হোটেল কিংবা টার্ফ—যেকোনো ব্যবসার জন্যই রয়েছে আমাদের রেডি
+            সলিউশন।
           </p>
         </Reveal>
 
         <StaggerGrid className="mt-8 grid gap-4 sm:mt-10 sm:grid-cols-2 sm:gap-5 xl:grid-cols-4">
-          {solutions.map(({ icon: Icon, name, bn, price, features, href, preview, accent, popular }) => (
-            <StaggerItem
-              key={name}
-              className={`glass relative flex flex-col rounded-2xl p-6 transition hover:-translate-y-1 ${
-                popular
-                  ? "border-indigo-300/40 bg-white/[0.08] before:pointer-events-none before:absolute before:inset-x-8 before:-top-px before:h-px before:bg-linear-to-r before:from-transparent before:via-indigo-300 before:to-transparent hover:border-indigo-300/60"
-                  : "hover:border-white/20 hover:bg-white/[0.07]"
-              }`}
-            >
-              {popular && (
-                <span className="absolute -top-3 left-6 z-10 rounded-full bg-[#3D2EF9] px-3 py-1 text-[10px] font-bold tracking-wide text-white shadow-[inset_0_1px_0_0_rgba(255,255,255,0.3),0_6px_20px_-4px_rgba(61,46,249,0.9)]">
-                  MOST POPULAR
-                </span>
-              )}
-              <DevicePreview name={name} preview={preview} accent={accent} icon={Icon} />
-              <h3 className="truncate text-base font-semibold text-white" title={name}>
-                {name}
-              </h3>
-              <p className="mt-1.5 line-clamp-2 min-h-[2lh] text-sm leading-relaxed text-neutral-400">{bn}</p>
-
-              <div className="mt-4 space-y-1 border-y border-dashed border-white/10 py-3">
-                <p className="text-indigo-300">
-                  <span className="text-2xl font-bold">{price}</span>
-                  <span className="text-sm font-medium text-neutral-400">/মাস</span>
-                </p>
-                <p className="text-xs text-neutral-500">১ দিনে live · যেকোনো মাসে cancel</p>
-              </div>
-
-              <ul className="mt-3 flex-1 space-y-1.5">
-                {features.map((f) => (
-                  <li key={f} className="flex items-start gap-1.5 text-sm text-neutral-300">
-                    <span className="mt-1.5 size-1 shrink-0 rounded-full bg-indigo-400" />
-                    {f}
-                  </li>
-                ))}
-              </ul>
-
-              <Link
-                href={href}
-                className={`mt-5 inline-flex items-center justify-center gap-1.5 rounded-lg px-4 py-2.5 text-sm font-medium transition ${
+          {solutions.map(
+            ({
+              icon: Icon,
+              name,
+              bn,
+              price,
+              features,
+              href,
+              preview,
+              accent,
+              popular,
+            }) => (
+              <StaggerItem
+                key={name}
+                className={`glass relative flex flex-col rounded-2xl p-6 transition hover:-translate-y-1 ${
                   popular
-                    ? "bg-[#3D2EF9] text-white shadow-[inset_0_1px_0_0_rgba(255,255,255,0.25),0_10px_24px_-8px_rgba(61,46,249,0.8)] hover:bg-[#4d3ffa]"
-                    : "border border-white/15 bg-white/[0.06] text-white hover:border-white/25 hover:bg-white/[0.12]"
+                    ? "border-indigo-300/40 bg-white/[0.08] before:pointer-events-none before:absolute before:inset-x-8 before:-top-px before:h-px before:bg-linear-to-r before:from-transparent before:via-indigo-300 before:to-transparent hover:border-indigo-300/60"
+                    : "hover:border-white/20 hover:bg-white/[0.07]"
                 }`}
               >
-                View Details
-                <ArrowRight className="size-3.5" />
-              </Link>
-            </StaggerItem>
-          ))}
+                {popular && (
+                  <span className="absolute -top-3 left-6 z-10 rounded-full bg-[#3D2EF9] px-3 py-1 text-[10px] font-bold tracking-wide text-white shadow-[inset_0_1px_0_0_rgba(255,255,255,0.3),0_6px_20px_-4px_rgba(61,46,249,0.9)]">
+                    MOST POPULAR
+                  </span>
+                )}
+                <DevicePreview
+                  name={name}
+                  preview={preview}
+                  accent={accent}
+                  icon={Icon}
+                />
+                <h3
+                  className="truncate text-base font-semibold text-white"
+                  title={name}
+                >
+                  {name}
+                </h3>
+                <p className="mt-1.5 line-clamp-2 min-h-[2lh] text-sm leading-relaxed text-neutral-400">
+                  {bn}
+                </p>
+
+                <div className="mt-4 space-y-1 border-y border-dashed border-white/10 py-3">
+                  <p className="text-indigo-300">
+                    <span className="text-2xl font-bold">{price}</span>
+                    <span className="text-sm font-medium text-neutral-400">
+                      /মাস
+                    </span>
+                  </p>
+                  <p className="text-xs text-neutral-500">
+                    ১ দিনে live · যেকোনো মাসে cancel
+                  </p>
+                </div>
+
+                <ul className="mt-3 flex-1 space-y-1.5">
+                  {features.map((f) => (
+                    <li
+                      key={f}
+                      className="flex items-start gap-1.5 text-sm text-neutral-300"
+                    >
+                      <span className="mt-1.5 size-1 shrink-0 rounded-full bg-indigo-400" />
+                      {f}
+                    </li>
+                  ))}
+                </ul>
+
+                <Link
+                  href={href}
+                  className={`mt-5 inline-flex items-center justify-center gap-1.5 rounded-lg px-4 py-2.5 text-sm font-medium transition ${
+                    popular
+                      ? "bg-[#3D2EF9] text-white shadow-[inset_0_1px_0_0_rgba(255,255,255,0.25),0_10px_24px_-8px_rgba(61,46,249,0.8)] hover:bg-[#4d3ffa]"
+                      : "border border-white/15 bg-white/[0.06] text-white hover:border-white/25 hover:bg-white/[0.12]"
+                  }`}
+                >
+                  View Details
+                  <ArrowRight className="size-3.5" />
+                </Link>
+              </StaggerItem>
+            )
+          )}
         </StaggerGrid>
       </div>
     </section>

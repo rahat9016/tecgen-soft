@@ -9,7 +9,13 @@ export type Project = {
   /** internal route to the actual running demo — real and clickable, not a screenshot */
   liveHref: string;
   /** real screenshots of different live pages within the demo — width/height are the real intrinsic pixel dimensions, used for masonry layout so tiles aren't cropped */
-  gallery: { label: string; image: string; href: string; width: number; height: number }[];
+  gallery: {
+    label: string;
+    image: string;
+    href: string;
+    width: number;
+    height: number;
+  }[];
   /** the actual user flow through the built modules, in order */
   journey?: string[];
 };
@@ -29,7 +35,13 @@ export const PROJECTS: Project[] = [
     status: "Demo Project",
     liveHref: "/ecommerce",
     gallery: [
-      { label: "Storefront", image: "/ecommerce.webp", href: "/ecommerce", width: 1920, height: 3285 },
+      {
+        label: "Storefront",
+        image: "/ecommerce.webp",
+        href: "/ecommerce",
+        width: 1920,
+        height: 3285,
+      },
       {
         label: "Product Page",
         image: "/ecommerce-product.webp",
@@ -38,13 +50,20 @@ export const PROJECTS: Project[] = [
         height: 900,
       },
     ],
-    journey: ["Browse Products", "View Product Details", "Add to Cart", "Checkout", "Order Management"],
+    journey: [
+      "Browse Products",
+      "View Product Details",
+      "Add to Cart",
+      "Checkout",
+      "Order Management",
+    ],
   },
   {
     slug: "hotel-booking-demo",
     name: "Hotel Booking Management",
     category: "Hotel Booking",
-    description: "Room browsing, booking ও admin management সহ হোটেল/রিসোর্ট বুকিং সিস্টেম।",
+    description:
+      "Room browsing, booking ও admin management সহ হোটেল/রিসোর্ট বুকিং সিস্টেম।",
     image: "/hotel-management.webp",
     solutionSlug: "hotel-booking",
     status: "Demo Project",
@@ -65,7 +84,13 @@ export const PROJECTS: Project[] = [
         height: 900,
       },
     ],
-    journey: ["Browse Rooms", "View Room Details", "Select Dates", "Booking & Payment", "Booking Management"],
+    journey: [
+      "Browse Rooms",
+      "View Room Details",
+      "Select Dates",
+      "Booking & Payment",
+      "Booking Management",
+    ],
   },
 ];
 

@@ -5,7 +5,13 @@ import Link from "next/link";
 import { ChevronLeft, ChevronRight, ExternalLink, X } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 
-type Shot = { label: string; image: string; href: string; width: number; height: number };
+type Shot = {
+  label: string;
+  image: string;
+  href: string;
+  width: number;
+  height: number;
+};
 type GsapModule = typeof import("gsap").default;
 type FlipModule = typeof import("gsap/Flip").Flip;
 
@@ -26,7 +32,10 @@ export default function ProjectGallery({ shots }: { shots: Shot[] }) {
   // gsap + the Flip plugin only exist client-side — load once, lazily
   const loadGsap = useCallback(async () => {
     if (gsapRef.current) return gsapRef.current;
-    const [{ default: gsap }, { Flip }] = await Promise.all([import("gsap"), import("gsap/Flip")]);
+    const [{ default: gsap }, { Flip }] = await Promise.all([
+      import("gsap"),
+      import("gsap/Flip"),
+    ]);
     gsap.registerPlugin(Flip);
     gsapRef.current = { gsap, Flip };
     return gsapRef.current;
@@ -44,13 +53,17 @@ export default function ProjectGallery({ shots }: { shots: Shot[] }) {
 
       requestAnimationFrame(() => {
         if (overlayRef.current) {
-          gsap.fromTo(overlayRef.current, { opacity: 0 }, { opacity: 1, duration: 0.35, ease: "power2.out" });
+          gsap.fromTo(
+            overlayRef.current,
+            { opacity: 0 },
+            { opacity: 1, duration: 0.35, ease: "power2.out" }
+          );
         }
         if (chromeRef.current) {
           gsap.fromTo(
             chromeRef.current,
             { opacity: 0 },
-            { opacity: 1, duration: 0.4, delay: 0.15, ease: "power2.out" },
+            { opacity: 1, duration: 0.4, delay: 0.15, ease: "power2.out" }
           );
         }
         if (state && imgRef.current) {
@@ -69,7 +82,7 @@ export default function ProjectGallery({ shots }: { shots: Shot[] }) {
         }
       });
     },
-    [loadGsap],
+    [loadGsap]
   );
 
   const navigate = useCallback(
@@ -99,7 +112,7 @@ export default function ProjectGallery({ shots }: { shots: Shot[] }) {
         }
       });
     },
-    [index, loadGsap],
+    [index, loadGsap]
   );
 
   const close = useCallback(async () => {
@@ -111,10 +124,18 @@ export default function ProjectGallery({ shots }: { shots: Shot[] }) {
     setIsClosing(true);
 
     if (overlayRef.current) {
-      gsap.to(overlayRef.current, { opacity: 0, duration: 0.35, ease: "power2.in" });
+      gsap.to(overlayRef.current, {
+        opacity: 0,
+        duration: 0.35,
+        ease: "power2.in",
+      });
     }
     if (chromeRef.current) {
-      gsap.to(chromeRef.current, { opacity: 0, duration: 0.2, ease: "power2.in" });
+      gsap.to(chromeRef.current, {
+        opacity: 0,
+        duration: 0.2,
+        ease: "power2.in",
+      });
     }
 
     const finish = () => {
@@ -132,7 +153,12 @@ export default function ProjectGallery({ shots }: { shots: Shot[] }) {
         onComplete: finish,
       });
     } else if (imgRef.current) {
-      gsap.to(imgRef.current, { opacity: 0, scale: 0.96, duration: 0.3, onComplete: finish });
+      gsap.to(imgRef.current, {
+        opacity: 0,
+        scale: 0.96,
+        duration: 0.3,
+        onComplete: finish,
+      });
     } else {
       finish();
     }
@@ -143,7 +169,8 @@ export default function ProjectGallery({ shots }: { shots: Shot[] }) {
     document.body.style.overflow = "hidden";
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") close();
-      if (e.key === "ArrowLeft") navigate((index - 1 + shots.length) % shots.length);
+      if (e.key === "ArrowLeft")
+        navigate((index - 1 + shots.length) % shots.length);
       if (e.key === "ArrowRight") navigate((index + 1) % shots.length);
     };
     window.addEventListener("keydown", onKey);
@@ -252,8 +279,8 @@ export default function ProjectGallery({ shots }: { shots: Shot[] }) {
 
             <div className="mt-5 flex items-center justify-center gap-4 text-center">
               <p className="text-sm font-semibold text-white">
-                {String(index + 1).padStart(2, "0")} / {String(shots.length).padStart(2, "0")} —{" "}
-                {active.label}
+                {String(index + 1).padStart(2, "0")} /{" "}
+                {String(shots.length).padStart(2, "0")} — {active.label}
               </p>
               <Link
                 href={active.href}

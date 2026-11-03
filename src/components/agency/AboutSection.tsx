@@ -25,16 +25,45 @@ const audiences = [
 ];
 
 const approach = [
-  { title: "Clear pricing ও scope", desc: "কাজ শুরুর আগেই খরচ ও কী পাবেন — সব জানানো।" },
-  { title: "Real demo দেখানো", desc: "কেনার আগে আসল product নিজে ব্যবহার করে দেখুন।" },
-  { title: "Subscription-এ সবসময় support", desc: "যতদিন সাথে আছেন, ততদিন support, updates ও bug fix।" },
+  {
+    title: "Clear pricing ও scope",
+    desc: "কাজ শুরুর আগেই খরচ ও কী পাবেন — সব জানানো।",
+  },
+  {
+    title: "Real demo দেখানো",
+    desc: "কেনার আগে আসল product নিজে ব্যবহার করে দেখুন।",
+  },
+  {
+    title: "Subscription-এ সবসময় support",
+    desc: "যতদিন সাথে আছেন, ততদিন support, updates ও bug fix।",
+  },
 ];
 
 const contacts = [
-  { icon: Phone, label: "Call", value: CONTACT.phoneDisplay, href: CONTACT.phoneHref },
-  { icon: Mail, label: "Email", value: CONTACT.email, href: `mailto:${CONTACT.email}` },
-  { icon: MessageCircle, label: "WhatsApp", value: "Message us", href: CONTACT.whatsappHref },
-  { icon: Facebook, label: "Facebook", value: "Visit our Page", href: CONTACT.facebookHref },
+  {
+    icon: Phone,
+    label: "Call",
+    value: CONTACT.phoneDisplay,
+    href: CONTACT.phoneHref,
+  },
+  {
+    icon: Mail,
+    label: "Email",
+    value: CONTACT.email,
+    href: `mailto:${CONTACT.email}`,
+  },
+  {
+    icon: MessageCircle,
+    label: "WhatsApp",
+    value: "Message us",
+    href: CONTACT.whatsappHref,
+  },
+  {
+    icon: Facebook,
+    label: "Facebook",
+    value: "Visit our Page",
+    href: CONTACT.facebookHref,
+  },
 ];
 
 export default function AboutSection() {
@@ -51,8 +80,10 @@ export default function AboutSection() {
               backgroundImage:
                 "linear-gradient(to right, #fff 1px, transparent 1px), linear-gradient(to bottom, #fff 1px, transparent 1px)",
               backgroundSize: "48px 48px",
-              maskImage: "radial-gradient(ellipse 80% 70% at 80% 0%, #000 20%, transparent 70%)",
-              WebkitMaskImage: "radial-gradient(ellipse 80% 70% at 80% 0%, #000 20%, transparent 70%)",
+              maskImage:
+                "radial-gradient(ellipse 80% 70% at 80% 0%, #000 20%, transparent 70%)",
+              WebkitMaskImage:
+                "radial-gradient(ellipse 80% 70% at 80% 0%, #000 20%, transparent 70%)",
             }}
           />
 
@@ -71,7 +102,8 @@ export default function AboutSection() {
             </h2>
 
             <p className="mt-5 max-w-xl text-base leading-relaxed text-neutral-300 sm:text-lg">
-              আমরা ব্যবসা সহজ করার আধুনিক টেকনোলজি বানাই, যেন আপনি নিশ্চিন্তে বিজনেস চালিয়ে যেতে পারেন।
+              আমরা ব্যবসা সহজ করার আধুনিক টেকনোলজি বানাই, যেন আপনি নিশ্চিন্তে
+              বিজনেস চালিয়ে যেতে পারেন।
             </p>
 
             <div className="mt-7 grid gap-3 sm:mt-10 sm:grid-cols-2 lg:mt-auto lg:pt-10">
@@ -85,8 +117,12 @@ export default function AboutSection() {
                     <Icon className="size-4.5" />
                   </span>
                   <span className="min-w-0 flex-1">
-                    <span className="block text-[11px] tracking-wide text-neutral-400 uppercase">{label}</span>
-                    <span className="block truncate text-sm font-semibold text-white">{value}</span>
+                    <span className="block text-[11px] tracking-wide text-neutral-400 uppercase">
+                      {label}
+                    </span>
+                    <span className="block truncate text-sm font-semibold text-white">
+                      {value}
+                    </span>
                   </span>
                   <ArrowUpRight className="size-4 text-neutral-500 transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-white" />
                 </a>
@@ -96,8 +132,13 @@ export default function AboutSection() {
         </Reveal>
 
         {/* who we work with */}
-        <Reveal delay={0.1} className="glass rounded-3xl p-5 sm:p-7 lg:col-span-5">
-          <p className="text-sm font-semibold text-white">আমরা যাদের সাথে কাজ করি</p>
+        <Reveal
+          delay={0.1}
+          className="glass rounded-3xl p-5 sm:p-7 lg:col-span-5"
+        >
+          <p className="text-sm font-semibold text-white">
+            আমরা যাদের সাথে কাজ করি
+          </p>
           <ul className="mt-5 grid grid-cols-2 gap-2.5 sm:grid-cols-3">
             {audiences.map(({ icon: Icon, label }) => (
               <li
@@ -107,7 +148,9 @@ export default function AboutSection() {
                 <span className="flex size-10 items-center justify-center rounded-xl border border-white/10 bg-white/[0.06] text-indigo-200 transition group-hover:border-transparent group-hover:bg-[#3D2EF9] group-hover:text-white">
                   <Icon className="size-5" />
                 </span>
-                <span className="text-xs leading-snug font-medium text-neutral-300">{label}</span>
+                <span className="text-xs leading-snug font-medium text-neutral-300">
+                  {label}
+                </span>
               </li>
             ))}
           </ul>
@@ -128,8 +171,12 @@ export default function AboutSection() {
                   {i + 1}
                 </span>
                 <div className="pt-0.5">
-                  <p className="text-sm font-semibold text-white">{step.title}</p>
-                  <p className="mt-0.5 text-sm leading-relaxed text-neutral-400">{step.desc}</p>
+                  <p className="text-sm font-semibold text-white">
+                    {step.title}
+                  </p>
+                  <p className="mt-0.5 text-sm leading-relaxed text-neutral-400">
+                    {step.desc}
+                  </p>
                 </div>
               </li>
             ))}

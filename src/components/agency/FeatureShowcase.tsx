@@ -1,6 +1,11 @@
 "use client";
 
-import { motion, useMotionValueEvent, useScroll, useTransform } from "framer-motion";
+import {
+  motion,
+  useMotionValueEvent,
+  useScroll,
+  useTransform,
+} from "framer-motion";
 import Image from "next/image";
 import { useRef, useState } from "react";
 
@@ -18,14 +23,22 @@ export default function FeatureShowcase({
 }) {
   const ref = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(0);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start 65%", "end 65%"] });
+  const { scrollYProgress } = useScroll({
+    target: ref,
+    offset: ["start 65%", "end 65%"],
+  });
 
   // top: 0→100% of the frame, y: 0→-100% of the image — the page bottom lands exactly on the frame bottom
   const top = useTransform(scrollYProgress, [0, 1], ["0%", "100%"]);
   const y = useTransform(scrollYProgress, [0, 1], ["0%", "-100%"]);
 
   useMotionValueEvent(scrollYProgress, "change", (v) => {
-    setActive(Math.min(features.length - 1, Math.max(0, Math.floor(v * features.length))));
+    setActive(
+      Math.min(
+        features.length - 1,
+        Math.max(0, Math.floor(v * features.length))
+      )
+    );
   });
 
   return (
@@ -51,8 +64,12 @@ export default function FeatureShowcase({
                   {String(i + 1).padStart(2, "0")}
                 </span>
                 <div className="min-w-0 pt-1">
-                  <h3 className="text-base font-semibold text-white">{f.title}</h3>
-                  <p className="text-bn mt-1 text-[15px] text-neutral-400">{f.desc}</p>
+                  <h3 className="text-base font-semibold text-white">
+                    {f.title}
+                  </h3>
+                  <p className="text-bn mt-1 text-[15px] text-neutral-400">
+                    {f.desc}
+                  </p>
                 </div>
               </div>
             </li>

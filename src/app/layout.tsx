@@ -5,11 +5,13 @@ import "./globals.css";
 import ToastProvider from "../components/shared/Toast/ToastProvider";
 import QueryProvider from "../lib/react-query/QueryProvider";
 import StoreProvider from "../lib/redux/provider/StoreProvider";
+import { SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, SITE_URL } from "../lib/site";
 import { UserFetcher } from "./UserFetcher";
 
+// 100–300 aren't used anywhere; every weight here is a separate preloaded file.
 const poppins = Poppins({
   subsets: ["latin"],
-  weight: ["100", "200", "300", "400", "500", "600", "700", "800", "900"],
+  weight: ["400", "500", "600", "700", "800", "900"],
   variable: "--font-poppins",
   display: "swap",
 });
@@ -25,10 +27,12 @@ const bangla = Hind_Siliguri({
   preload: false,
 });
 
+// Fallback for routes that set no metadata of their own; each app's layout overrides it.
 export const metadata: Metadata = {
-  title: "Tecgen Soft - Web & Software Development Company in Bangladesh",
-  description:
-    "Tecgen Soft is a leading web and software development company in Bangladesh, providing innovative solutions for businesses.",
+  metadataBase: SITE_URL ? new URL(SITE_URL) : undefined,
+  title: SITE_TITLE,
+  description: SITE_DESCRIPTION,
+  applicationName: SITE_NAME,
 };
 
 export default function RootLayout({
@@ -37,13 +41,17 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`${poppins.variable} ${bangla.variable}`} suppressHydrationWarning>
+    <html
+      lang="en"
+      className={`${poppins.variable} ${bangla.variable}`}
+      suppressHydrationWarning
+    >
       <body className="antialiased" suppressHydrationWarning>
         <StoreProvider>
           <QueryProvider>
             <ToastProvider>
               <UserFetcher />
-              <main>{children}</main>
+              {children}
             </ToastProvider>
           </QueryProvider>
         </StoreProvider>

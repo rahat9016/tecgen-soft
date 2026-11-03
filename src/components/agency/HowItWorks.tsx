@@ -1,4 +1,12 @@
-import { Clock3, GraduationCap, MousePointerClick, RefreshCcw, Rocket, ServerCog, Wallet } from "lucide-react";
+import {
+  Clock3,
+  GraduationCap,
+  MousePointerClick,
+  RefreshCcw,
+  Rocket,
+  ServerCog,
+  Wallet,
+} from "lucide-react";
 
 import Reveal from "@/src/components/agency/Reveal";
 import { StaggerGrid, StaggerItem } from "@/src/components/agency/StaggerGrid";
@@ -43,7 +51,10 @@ const facts = [
 
 export default function HowItWorks() {
   return (
-    <section id="how-it-works" className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14 md:py-18 lg:px-8">
+    <section
+      id="how-it-works"
+      className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14 md:py-18 lg:px-8"
+    >
       <Reveal className="mx-auto max-w-2xl text-center">
         <span className="glass inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-xs font-medium text-indigo-200">
           How It Works
@@ -56,13 +67,17 @@ export default function HowItWorks() {
           ?
         </h2>
         <p className="mt-3 text-base text-neutral-400">
-          No technical jargon — live in 1 day. Monthly payment starts only after your website goes live.
+          No technical jargon — live in 1 day. Monthly payment starts only after
+          your website goes live.
         </p>
       </Reveal>
 
       <StaggerGrid className="mt-8 grid gap-4 sm:mt-12 sm:gap-5 lg:mt-14 lg:grid-cols-4">
         {steps.map(({ n, icon: Icon, when, title, bn, note }, i) => (
-          <StaggerItem key={n} className="relative flex gap-4 lg:flex-col lg:gap-0">
+          <StaggerItem
+            key={n}
+            className="relative flex gap-4 lg:flex-col lg:gap-0"
+          >
             {/* rail to the next step — vertical on small screens, horizontal from lg */}
             {i < steps.length - 1 && (
               <>
@@ -84,8 +99,12 @@ export default function HowItWorks() {
                   {when}
                 </span>
               </div>
-              <h3 className="mt-4 text-base font-semibold text-white">{title}</h3>
-              <p className="mt-1.5 text-sm leading-relaxed text-neutral-400">{bn}</p>
+              <h3 className="mt-4 text-base font-semibold text-white">
+                {title}
+              </h3>
+              <p className="mt-1.5 text-sm leading-relaxed text-neutral-400">
+                {bn}
+              </p>
               {note && (
                 <p className="mt-4 inline-flex items-center gap-1.5 rounded-full border border-emerald-400/25 bg-emerald-400/10 px-3 py-1 text-xs font-medium text-emerald-300">
                   <span className="size-1.5 rounded-full bg-emerald-400" />
@@ -102,7 +121,10 @@ export default function HowItWorks() {
         className="glass mt-6 grid divide-y divide-white/10 rounded-2xl sm:mt-8 sm:grid-cols-3 sm:divide-x sm:divide-y-0"
       >
         {facts.map(({ icon: Icon, label, value }) => (
-          <div key={label} className="flex items-center justify-center gap-3 px-5 py-3 sm:py-4">
+          <div
+            key={label}
+            className="flex items-center justify-center gap-3 px-5 py-3 sm:py-4"
+          >
             <Icon className="size-5 shrink-0 text-indigo-300" />
             <span className="text-sm text-neutral-400">
               {label}: <span className="font-semibold text-white">{value}</span>

@@ -1,17 +1,31 @@
 import Image from "next/image";
 import Link from "next/link";
-import { CalendarCheck, Hotel, Shirt, Smartphone, type LucideIcon } from "lucide-react";
+import {
+  CalendarCheck,
+  Hotel,
+  Shirt,
+  Smartphone,
+  type LucideIcon,
+} from "lucide-react";
 
 import Reveal from "@/src/components/agency/Reveal";
 import { StaggerGrid, StaggerItem } from "@/src/components/agency/StaggerGrid";
 import { SOLUTIONS } from "@/src/lib/solutions";
 
-const HOVER_FLAT = "lg:group-hover:[transform:perspective(1400px)_rotateY(0deg)_translateY(-10px)]";
+const HOVER_FLAT =
+  "lg:group-hover:[transform:perspective(1400px)_rotateY(0deg)_translateY(-10px)]";
 
 // per-product look — frames lean in toward the centre of the row on large screens
 const showcase: Record<
   string,
-  { icon: LucideIcon; lines: [string, string]; chip: string; arrow: string; glow: string; tilt: string }
+  {
+    icon: LucideIcon;
+    lines: [string, string];
+    chip: string;
+    arrow: string;
+    glow: string;
+    tilt: string;
+  }
 > = {
   "hotel-booking": {
     icon: Hotel,
@@ -65,16 +79,29 @@ export default function PortfolioSection() {
             বেছে নিন
           </h2>
           <p className="mt-3 text-base text-neutral-400">
-            যেকোনো ধরনের বিজনেসের জন্য আমাদের কাছে রয়েছে আকর্ষণীয় ও রেডিমেড ওয়েবসাইট সমাধান।
+            যেকোনো ধরনের বিজনেসের জন্য আমাদের কাছে রয়েছে আকর্ষণীয় ও রেডিমেড
+            ওয়েবসাইট সমাধান।
           </p>
         </Reveal>
 
         <StaggerGrid className="mt-8 grid grid-cols-2 gap-x-4 gap-y-8 sm:mt-12 sm:gap-y-12 lg:mt-16 lg:grid-cols-4 lg:gap-x-6">
           {products.map(({ slug, name, demoHref }) => {
-            const { icon: Icon, lines, chip, arrow, glow, tilt } = showcase[slug];
+            const {
+              icon: Icon,
+              lines,
+              chip,
+              arrow,
+              glow,
+              tilt,
+            } = showcase[slug];
             return (
               <StaggerItem key={slug} className="group">
-                <Link href={demoHref!} target="_blank" rel="noopener noreferrer" className="block">
+                <Link
+                  href={demoHref!}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="block"
+                >
                   <div className="flex items-center justify-center gap-3">
                     <span
                       className={`flex size-10 shrink-0 items-center justify-center rounded-xl ${chip} text-white shadow-[inset_0_1px_0_0_rgba(255,255,255,0.3),0_10px_24px_-8px_rgba(0,0,0,0.7)]`}
@@ -104,8 +131,12 @@ export default function PortfolioSection() {
 
                   <div className="relative mt-3">
                     {/* coloured floor glow under the screen */}
-                    <div className={`pointer-events-none absolute inset-x-2 -bottom-10 h-24 rounded-full ${glow} blur-3xl`} />
-                    <div className={`pointer-events-none absolute inset-x-10 -bottom-3 h-6 rounded-full ${glow} blur-lg`} />
+                    <div
+                      className={`pointer-events-none absolute inset-x-2 -bottom-10 h-24 rounded-full ${glow} blur-3xl`}
+                    />
+                    <div
+                      className={`pointer-events-none absolute inset-x-10 -bottom-3 h-6 rounded-full ${glow} blur-lg`}
+                    />
 
                     <div
                       className={`relative overflow-hidden rounded-xl border border-white/15 bg-neutral-900 shadow-[0_30px_60px_-20px_rgba(0,0,0,0.85)] transition-transform duration-500 ${tilt} ${HOVER_FLAT}`}
