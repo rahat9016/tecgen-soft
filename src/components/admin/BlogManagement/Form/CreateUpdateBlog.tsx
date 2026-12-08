@@ -1,5 +1,6 @@
 "use client";
 
+import { revalidateBlog } from "@/src/actions/revalidateBlog";
 import { IBlog } from "@/src/components/blogs/types";
 import { usePatch } from "@/src/hooks/usePatch";
 import { usePost } from "@/src/hooks/usePost";
@@ -22,6 +23,7 @@ export default function CreateUpdateBlog({
     "/blog",
     () => {
       toast.success("Blog created successfully!");
+      void revalidateBlog();
       router.push("/admin/blogs");
     },
     [["blogs"]]
@@ -33,6 +35,7 @@ export default function CreateUpdateBlog({
     isPending: patchIsPending,
   } = usePatch(() => {
     toast.success("Blog updated successfully!");
+    void revalidateBlog(initialValues?.id);
     router.push("/admin/blogs");
   }, [["blogs"]]);
 

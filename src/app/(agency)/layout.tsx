@@ -7,7 +7,7 @@ import {
   SITE_TITLE,
 } from "@/src/lib/site";
 
-// Agency site only (/, /solutions/*, /work/*) — the demo apps keep their own titles without this suffix.
+// Agency site only (/, /solutions/*, /work/*, /blog/*) — the demo apps keep their own titles without this suffix.
 export const metadata: Metadata = {
   title: { default: SITE_TITLE, template: `%s | ${SITE_NAME}` },
   description: SITE_DESCRIPTION,

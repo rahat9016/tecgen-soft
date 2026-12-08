@@ -18,6 +18,7 @@ const companyLinks = [
   { href: "/#solutions", label: "Pricing" },
   { href: "/#about", label: "About" },
   { href: "/#faq", label: "FAQ" },
+  { href: "/blog", label: "Blog" },
   { href: "/#contact", label: "Contact" },
 ];
 

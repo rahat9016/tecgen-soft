@@ -33,7 +33,7 @@ export const blogSchema = Yup.object({
       (value) => (typeof value === "string" ? value.trim() !== "" : true)
     ),
 
-  title: Yup.string().required("Package title is required"),
+  title: Yup.string().required("Title is required"),
   status: Yup.string()
     .oneOf(
       [StatusType.ACTIVE, StatusType.INACTIVE],

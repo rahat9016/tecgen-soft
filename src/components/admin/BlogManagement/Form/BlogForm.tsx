@@ -114,7 +114,7 @@ export default function BlogForm({
         </Button>
         <SubmitButton
           isLoading={isPending}
-          label={isEditMode ? "Update Package" : "Create Package"}
+          label={isEditMode ? "Update Blog" : "Create Blog"}
         />
       </div>
     </form>
