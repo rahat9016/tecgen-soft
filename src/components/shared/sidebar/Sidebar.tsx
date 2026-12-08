@@ -1,7 +1,6 @@
 "use client";
 
-import { logoutUser } from "@/src/lib/redux/features/auth/authSlice";
-import { useAppDispatch } from "@/src/lib/redux/hooks";
+import { useLogout } from "@/src/hooks/useAuth";
 import { cn } from "@/src/lib/utils";
 import { getMenuItems } from "@/src/utils/getMenuItems";
 import { LogOut } from "lucide-react";
@@ -30,7 +29,7 @@ export default function Sidebar({
 }: SidebarProps) {
   const pathname = usePathname();
   const router = useRouter();
-  const dispatch = useAppDispatch();
+  const { mutate: logout, isPending: isLoggingOut } = useLogout();
 
   const menuItems = getMenuItems();
 
@@ -170,8 +169,9 @@ export default function Sidebar({
         </nav>
         <div className="pb-2 mt-4">
           <Button
+            disabled={isLoggingOut}
             onClick={() => {
-              dispatch(logoutUser());
+              logout();
               setIsOpen(false);
             }}
             className="w-full bg-[#fde2e2] hover:bg-[#FDECEC] text-[#A8A8A8] hover:text-[#EB5757] flex items-center justify-start gap-2 h-10 sm:h-12 px-3! sm:px-4! text-sm sm:text-base"

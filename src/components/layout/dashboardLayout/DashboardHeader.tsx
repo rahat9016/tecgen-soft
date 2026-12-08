@@ -1,8 +1,10 @@
 "use client";
 
+import { useAccess } from "@/src/hooks/usePermissions";
 import { useAppSelector } from "@/src/lib/redux/hooks";
-import { Menu, User } from "lucide-react";
-import { Avatar, AvatarFallback, AvatarImage } from "../../ui/avatar";
+import { humanizeCode } from "@/src/utils/permissions";
+import { Menu } from "lucide-react";
+import { Avatar, AvatarFallback } from "../../ui/avatar";
 import UserSkeleton from "./Skeleton/UserSkeleton";
 
 export default function DashboardHeader({
@@ -11,9 +13,16 @@ export default function DashboardHeader({
   toggleSidebar?: () => void;
 }) {
   const {
-    userInformation: { firstName, role, profilePicture },
+    userInformation: { firstName, lastName },
     loading,
   } = useAppSelector((state) => state.auth);
+  const { access } = useAccess();
+  const subtitle =
+    access?.organization?.name ??
+    access?.roles.map(humanizeCode).join(", ") ??
+    "";
+  const initials =
+    `${firstName?.[0] ?? ""}${lastName?.[0] ?? ""}`.toUpperCase() || "?";
   return (
     <div
       className={`h-18 bg-white  flex items-center px-3 md:px-6 border-b border-skeleton gap-3 md:gap-5 justify-between`}
@@ -35,16 +44,8 @@ export default function DashboardHeader({
         ) : (
           <div className="flex items-center gap-2 md:gap-4">
             <Avatar className="w-8 h-8 md:w-12 md:h-12">
-              {profilePicture ? (
-                <AvatarImage src={profilePicture} alt="Profile" />
-              ) : (
-                <AvatarImage
-                  src="https://github.com/shadcn.png"
-                  alt="Default Profile"
-                />
-              )}
-              <AvatarFallback>
-                <User />
+              <AvatarFallback className="bg-secondary text-white font-semibold">
+                {initials}
               </AvatarFallback>
             </Avatar>
 
@@ -53,7 +54,7 @@ export default function DashboardHeader({
                 Hello, {firstName}
               </h2>
               <p className="text-[#8C8C8C] text-xs md:text-sm font-inter font-normal truncate">
-                {role}
+                {subtitle}
               </p>
             </div>
           </div>
