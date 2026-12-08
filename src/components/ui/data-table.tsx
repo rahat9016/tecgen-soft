@@ -1,5 +1,5 @@
-import { Plus, Search } from "lucide-react";
-import { ReactNode } from "react";
+import { GripVertical, Plus, Search } from "lucide-react";
+import { ReactNode, useEffect, useState } from "react";
 
 import { clearFilters } from "@/src/lib/redux/features/filter/filterSlice";
 import { useAppDispatch } from "@/src/lib/redux/hooks";
@@ -60,7 +60,15 @@ export interface DataTableProps<T> {
   statusOptions?: { label: string; value: string }[];
   showTopBar?: boolean;
   showPagination?: boolean;
+  /** Drag header cells to reorder columns; the order is remembered per page. Default `true`. */
+  reorderable?: boolean;
 }
+
+/** Index permutation check, so a stale saved order (columns changed) is ignored. */
+const isValidOrder = (order: unknown, length: number): order is number[] =>
+  Array.isArray(order) &&
+  order.length === length &&
+  [...order].sort((a, b) => a - b).every((v, i) => v === i);
 
 export function DataTable<T>({
   columns,
@@ -87,11 +95,64 @@ export function DataTable<T>({
   isShowStatus = true,
   showTopBar = true,
   showPagination = true,
+  reorderable = true,
 }: DataTableProps<T>) {
   const dispatch = useAppDispatch();
   const router = useRouter();
   const totalPages = Math.ceil(totalItems / itemsPerPage);
   const pathname = usePathname();
+
+  // Column order as indices into `columns`. Keyed by page + headers, so a changed column set
+  // starts from its default order.
+  const storageKey = `table-column-order:${pathname}:${columns
+    .map((c) => c.header)
+    .join("|")}`;
+  const [savedOrder, setSavedOrder] = useState<{
+    key: string;
+    order: number[];
+  } | null>(null);
+  const [dragFrom, setDragFrom] = useState<number | null>(null);
+  const [dragOver, setDragOver] = useState<number | null>(null);
+
+  // localStorage is read after mount so server and client render the same markup first.
+  useEffect(() => {
+    if (!reorderable) return;
+    try {
+      const stored = JSON.parse(localStorage.getItem(storageKey) ?? "null");
+      if (isValidOrder(stored, columns.length)) {
+        // eslint-disable-next-line react-hooks/set-state-in-effect
+        setSavedOrder({ key: storageKey, order: stored });
+      }
+    } catch {
+      // unreadable storage: keep the default order
+    }
+  }, [storageKey, columns.length, reorderable]);
+
+  const order =
+    reorderable &&
+    savedOrder?.key === storageKey &&
+    isValidOrder(savedOrder.order, columns.length)
+      ? savedOrder.order
+      : columns.map((_, i) => i);
+  const orderedColumns = order.map((i) => columns[i]);
+
+  const moveColumn = (from: number, to: number) => {
+    if (from === to) return;
+    const next = [...order];
+    const [moved] = next.splice(from, 1);
+    next.splice(to, 0, moved);
+    setSavedOrder({ key: storageKey, order: next });
+    try {
+      localStorage.setItem(storageKey, JSON.stringify(next));
+    } catch {
+      // storage blocked: the order lasts for this visit only
+    }
+  };
+
+  const endDrag = () => {
+    setDragFrom(null);
+    setDragOver(null);
+  };
 
   return (
     <>
@@ -183,12 +244,60 @@ export function DataTable<T>({
           <Table className="min-w-full border-collapse">
             <TableHeader>
               <TableRow className="bg-light h-15 border border-light-dark border-t-0">
-                {columns.map((column, index) => (
+                {orderedColumns.map((column, index) => (
                   <TableHead
-                    key={index}
-                    className="font-medium text-sm text-secondary-dark px-5"
+                    key={order[index]}
+                    draggable={reorderable}
+                    onDragStart={
+                      reorderable
+                        ? (e) => {
+                            e.dataTransfer.effectAllowed = "move";
+                            // Firefox only starts a drag when data is set.
+                            e.dataTransfer.setData("text/plain", String(index));
+                            setDragFrom(index);
+                          }
+                        : undefined
+                    }
+                    onDragOver={
+                      reorderable && dragFrom !== null
+                        ? (e) => {
+                            e.preventDefault();
+                            e.dataTransfer.dropEffect = "move";
+                            if (dragOver !== index) setDragOver(index);
+                          }
+                        : undefined
+                    }
+                    onDrop={
+                      reorderable && dragFrom !== null
+                        ? (e) => {
+                            e.preventDefault();
+                            moveColumn(dragFrom, index);
+                            endDrag();
+                          }
+                        : undefined
+                    }
+                    onDragEnd={reorderable ? endDrag : undefined}
+                    title={reorderable ? "Drag to move column" : undefined}
+                    className={`group font-medium text-sm text-secondary-dark px-5 transition-colors ${
+                      reorderable
+                        ? "cursor-grab active:cursor-grabbing select-none"
+                        : ""
+                    } ${dragFrom === index ? "opacity-40" : ""} ${
+                      dragOver === index &&
+                      dragFrom !== null &&
+                      dragFrom !== index
+                        ? dragFrom < index
+                          ? "shadow-[inset_-3px_0_0_0_var(--color-primary)] bg-primary/5"
+                          : "shadow-[inset_3px_0_0_0_var(--color-primary)] bg-primary/5"
+                        : ""
+                    }`}
                   >
-                    {column.header}
+                    <span className="inline-flex items-center gap-1.5">
+                      {reorderable && (
+                        <GripVertical className="size-3.5 shrink-0 text-[#BDBDBD] opacity-0 transition-opacity group-hover:opacity-100" />
+                      )}
+                      {column.header}
+                    </span>
                   </TableHead>
                 ))}
               </TableRow>
@@ -217,7 +326,7 @@ export function DataTable<T>({
               ) : (
                 data.map((row, rowIndex) => (
                   <TableRow className="h-18" key={rowIndex}>
-                    {columns.map((column, idx) => {
+                    {orderedColumns.map((column, idx) => {
                       const value = row[column.accessorKey];
                       return (
                         <TableCell

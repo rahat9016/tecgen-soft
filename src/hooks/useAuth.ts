@@ -69,8 +69,11 @@ export const useSignup = (onSuccess?: (user: IUserProfile) => void) =>
     },
   });
 
-/** Revokes both tokens on the server when it can, then always clears them here. */
-export const useLogout = () => {
+/**
+ * Revokes both tokens on the server when it can, then always clears them here.
+ * `redirectTo: null` keeps the visitor on the current page (public site).
+ */
+export const useLogout = (redirectTo: string | null = "/auth/login") => {
   const dispatch = useAppDispatch();
   const queryClient = useQueryClient();
   const router = useRouter();
@@ -95,7 +98,7 @@ export const useLogout = () => {
       dispatch(setActiveOrganization(null));
       queryClient.removeQueries({ queryKey: authQueryKeys.all });
       toast.success("Logged out successfully");
-      router.replace("/auth/login");
+      if (redirectTo) router.replace(redirectTo);
     },
   });
 };

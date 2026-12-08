@@ -23,17 +23,18 @@ export const authQueryKeys = {
 const FIVE_MINUTES = 5 * 60 * 1000;
 
 /** `GET /permissions/me`. Loaded right after login and cached for the session. */
-export const useMyPermissions = () =>
+export const useMyPermissions = (enabled = true) =>
   useQuery<IMyPermissions, IGenericErrorResponse>({
     queryKey: authQueryKeys.myPermissions(),
     queryFn: permissionService.getMyPermissions,
     staleTime: FIVE_MINUTES,
     retry: false,
+    enabled,
   });
 
 /** Scope, roles and permission codes of the signed-in user, plus `can(code)`. */
-export const useAccess = () => {
-  const query = useMyPermissions();
+export const useAccess = (enabled = true) => {
+  const query = useMyPermissions(enabled);
   const dispatch = useAppDispatch();
   const activeOrganizationId = useAppSelector(
     (state) => state.permission.activeOrganizationId

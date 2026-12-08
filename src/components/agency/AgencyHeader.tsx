@@ -5,9 +5,12 @@ import Cookies from "js-cookie";
 import dynamic from "next/dynamic";
 import Image from "next/image";
 import Link from "next/link";
-import { LayoutDashboard, LogIn, Menu, MessageCircle, X } from "lucide-react";
+import { Menu, UserRound, X } from "lucide-react";
 import logo from "@/public/tecgen-logo.png";
 import { authKey, refreshTokenKey } from "@/src/constants/auth/storageKey";
+import { useAccess } from "@/src/hooks/usePermissions";
+import { useAppSelector } from "@/src/lib/redux/hooks";
+import AgencyProfileMenu from "./AgencyProfileMenu";
 
 // Form libraries load only when someone opens the popup.
 const LoginModal = dynamic(
@@ -40,8 +43,13 @@ export default function AgencyHeader({
   const [loginOpen, setLoginOpen] = useState(false);
   // Mounted on first open and kept, so the close animation still plays.
   const [loginMounted, setLoginMounted] = useState(false);
-  // Signed in already: the button goes straight to the admin panel.
+  // Login/logout change the user id in the store; re-reading the cookies on that render keeps
+  // `signedIn` current.
+  useAppSelector((state) => state.auth.userInformation.id);
   const signedIn = useSyncExternalStore(noSubscribe, hasSession, () => false);
+  // Same rule as the admin layout: a scope means the panel opens for this user.
+  const { access } = useAccess(signedIn);
+  const isAdmin = signedIn && !!access?.scope;
 
   const openLogin = () => {
     setOpen(false);
@@ -110,30 +118,18 @@ export default function AgencyHeader({
 
           <div className="flex items-center gap-2">
             {signedIn ? (
-              <Link
-                href="/admin"
-                className="hidden h-10 items-center gap-1.5 rounded-xl px-4 text-sm font-medium whitespace-nowrap text-neutral-200 transition hover:bg-white/10 hover:text-white md:inline-flex"
-              >
-                <LayoutDashboard className="size-4" />
-                Dashboard
-              </Link>
+              <AgencyProfileMenu isAdmin={isAdmin} />
             ) : (
               <button
                 type="button"
                 onClick={openLogin}
-                className="hidden h-10 items-center gap-1.5 rounded-xl px-4 text-sm font-medium whitespace-nowrap text-neutral-200 transition hover:bg-white/10 hover:text-white md:inline-flex"
+                aria-label="Login"
+                className="inline-flex h-10 items-center gap-2 rounded-xl bg-white px-3 text-sm font-medium whitespace-nowrap text-[#0a0a0a] shadow-[0_10px_30px_-10px_rgba(255,255,255,0.45)] transition hover:bg-neutral-200 md:px-5"
               >
-                <LogIn className="size-4" />
-                Log in
+                <UserRound className="size-4" />
+                <span className="hidden md:inline">Login</span>
               </button>
             )}
-            <Link
-              href="/#contact"
-              className="hidden h-10 items-center gap-1.5 rounded-xl bg-white px-5 text-sm font-medium whitespace-nowrap text-[#0a0a0a] shadow-[0_10px_30px_-10px_rgba(255,255,255,0.45)] transition hover:bg-neutral-200 md:inline-flex"
-            >
-              <MessageCircle className="size-4" />
-              Get a Quote
-            </Link>
 
             <button
               type="button"
@@ -166,27 +162,6 @@ export default function AgencyHeader({
                   </Link>
                 </li>
               ))}
-              <li className="mt-1 border-t border-white/10 pt-1">
-                {signedIn ? (
-                  <Link
-                    href="/admin"
-                    onClick={() => setOpen(false)}
-                    className="flex items-center gap-2 rounded-xl px-3 py-2.5 text-sm font-medium text-neutral-200 transition hover:bg-white/[0.08] hover:text-white"
-                  >
-                    <LayoutDashboard className="size-4" />
-                    Dashboard
-                  </Link>
-                ) : (
-                  <button
-                    type="button"
-                    onClick={openLogin}
-                    className="flex w-full items-center gap-2 rounded-xl px-3 py-2.5 text-left text-sm font-medium text-neutral-200 transition hover:bg-white/[0.08] hover:text-white"
-                  >
-                    <LogIn className="size-4" />
-                    Log in
-                  </button>
-                )}
-              </li>
             </ul>
           </nav>
         )}
