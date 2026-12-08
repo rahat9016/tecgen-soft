@@ -17,6 +17,7 @@ export default function LoginForm({
   error,
   isPending = false,
   cooldown = 0,
+  onSignupClick,
 }: LoginFormProps) {
   const methods = useFormContext<LoginFormType>();
   const [showPassword, setShowPassword] = useState(false);
@@ -50,12 +51,6 @@ export default function LoginForm({
             {showPassword ? <EyeOff size={20} /> : <Eye size={20} />}
           </Button>
         </div>
-        <Link
-          href="/forgot-password"
-          className="mt-3 block text-right text-primary-light font-semibold underline"
-        >
-          Forgot password?
-        </Link>
       </div>
 
       <div className="mt-3">
@@ -76,12 +71,22 @@ export default function LoginForm({
 
       <p className="mt-4 text-left text-sm text-[#BDBDBD]">
         Don’t have an account?{" "}
-        <Link
-          href="/auth/signup"
-          className="text-primary-light font-medium underline"
-        >
-          Sign Up
-        </Link>
+        {onSignupClick ? (
+          <button
+            type="button"
+            onClick={onSignupClick}
+            className="text-primary-light font-medium underline"
+          >
+            Sign Up
+          </button>
+        ) : (
+          <Link
+            href="/auth/signup"
+            className="text-primary-light font-medium underline"
+          >
+            Sign Up
+          </Link>
+        )}
       </p>
     </form>
   );

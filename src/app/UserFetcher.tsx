@@ -1,50 +1,34 @@
 "use client";
-import Cookies from "js-cookie";
 
-import { useEffect, useMemo } from "react";
-import { useGet } from "../hooks/useGet";
+import { useQuery } from "@tanstack/react-query";
+import { useEffect } from "react";
+import { authQueryKeys } from "../hooks/usePermissions";
 import { setUserInformation } from "../lib/redux/features/auth/authSlice";
 import { useAppDispatch, useAppSelector } from "../lib/redux/hooks";
-import { decodedToken } from "../services/jwt";
+import { authService } from "../services/auth";
+import { isLoggedIn } from "../services/auth.service";
 
+/** Loads `GET /users/me` into the store while a session exists. */
 export const UserFetcher = () => {
   const dispatch = useAppDispatch();
-  const storedUserId = useAppSelector((state) => state.auth.userInformation.id);
-  const accessToken = Cookies.get("accessToken");
+  // Login sets the id and logout clears it, so this re-renders and re-reads the cookies then.
+  useAppSelector((state) => state.auth.userInformation.id);
+  const hasSession = typeof window !== "undefined" && isLoggedIn();
 
-  // Prefer the reactive store value, but fall back to the cookie on reload.
-  const decodedUserId = useMemo(() => {
-    if (storedUserId) return storedUserId;
-
-    if (!accessToken) return "";
-    try {
-      const decoded = decodedToken(accessToken) as {
-        id?: string;
-        userId?: string;
-        sub?: string;
-      };
-      return String(decoded.id || decoded.userId || decoded.sub || "");
-    } catch {
-      return "";
-    }
-  }, [accessToken, storedUserId]);
-
-  const { data, isSuccess, isLoading } = useGet(
-    `/user/${decodedUserId}`,
-    ["user", decodedUserId || ""],
-    undefined,
-    {
-      enabled: !!decodedUserId,
-      staleTime: 5 * 60 * 1000,
-    }
-  );
+  const { data, isSuccess } = useQuery({
+    queryKey: authQueryKeys.me(),
+    queryFn: authService.getProfile,
+    enabled: hasSession,
+    staleTime: 5 * 60 * 1000,
+    retry: false,
+  });
 
   // If user data is available, set it in the store
   useEffect(() => {
-    if (isSuccess && data?.data) {
-      dispatch(setUserInformation(data.data));
+    if (isSuccess && data) {
+      dispatch(setUserInformation(data));
     }
-  }, [isSuccess, data, dispatch, isLoading]);
+  }, [isSuccess, data, dispatch]);
 
   return null;
 };

@@ -130,6 +130,16 @@
 }
 
 /* =========================
+   TECGEN BRAND
+   Admin panel, /auth pages and the login popup. The demo apps keep the teal default.
+========================= */
+.theme-tecgen {
+  --primary: #3d2ef9;
+  --primary-light: #4d3ffa;
+  --ring: rgb(61 46 249 / 0.5);
+}
+
+/* =========================
    BASE STYLES
 ========================= */
 @layer base {

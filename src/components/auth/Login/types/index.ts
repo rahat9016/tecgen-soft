@@ -7,4 +7,6 @@ export interface LoginFormProps {
   isPending?: boolean;
   /** Seconds left before another try is allowed after a 429. */
   cooldown?: number;
+  /** In the popup: switch to the signup form instead of opening /auth/signup. */
+  onSignupClick?: () => void;
 }

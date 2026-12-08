@@ -1,10 +1,23 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
+import Cookies from "js-cookie";
+import dynamic from "next/dynamic";
 import Image from "next/image";
 import Link from "next/link";
-import { Menu, MessageCircle, X } from "lucide-react";
+import { LayoutDashboard, LogIn, Menu, MessageCircle, X } from "lucide-react";
 import logo from "@/public/tecgen-logo.png";
+import { authKey, refreshTokenKey } from "@/src/constants/auth/storageKey";
+
+// Form libraries load only when someone opens the popup.
+const LoginModal = dynamic(
+  () => import("@/src/components/auth/LoginModal/LoginModal"),
+  { ssr: false }
+);
+
+const noSubscribe = () => () => {};
+const hasSession = () =>
+  !!Cookies.get(authKey) || !!Cookies.get(refreshTokenKey);
 
 const navLinks = [
   { href: "/#solutions", label: "Solutions" },
@@ -24,6 +37,17 @@ export default function AgencyHeader({
 }) {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [loginOpen, setLoginOpen] = useState(false);
+  // Mounted on first open and kept, so the close animation still plays.
+  const [loginMounted, setLoginMounted] = useState(false);
+  // Signed in already: the button goes straight to the admin panel.
+  const signedIn = useSyncExternalStore(noSubscribe, hasSession, () => false);
+
+  const openLogin = () => {
+    setOpen(false);
+    setLoginMounted(true);
+    setLoginOpen(true);
+  };
   const solid = !overlay || scrolled || open;
 
   // switch to the glass bar once content starts sliding underneath
@@ -85,6 +109,24 @@ export default function AgencyHeader({
           </nav>
 
           <div className="flex items-center gap-2">
+            {signedIn ? (
+              <Link
+                href="/admin"
+                className="hidden h-10 items-center gap-1.5 rounded-xl px-4 text-sm font-medium whitespace-nowrap text-neutral-200 transition hover:bg-white/10 hover:text-white md:inline-flex"
+              >
+                <LayoutDashboard className="size-4" />
+                Dashboard
+              </Link>
+            ) : (
+              <button
+                type="button"
+                onClick={openLogin}
+                className="hidden h-10 items-center gap-1.5 rounded-xl px-4 text-sm font-medium whitespace-nowrap text-neutral-200 transition hover:bg-white/10 hover:text-white md:inline-flex"
+              >
+                <LogIn className="size-4" />
+                Log in
+              </button>
+            )}
             <Link
               href="/#contact"
               className="hidden h-10 items-center gap-1.5 rounded-xl bg-white px-5 text-sm font-medium whitespace-nowrap text-[#0a0a0a] shadow-[0_10px_30px_-10px_rgba(255,255,255,0.45)] transition hover:bg-neutral-200 md:inline-flex"
@@ -124,10 +166,35 @@ export default function AgencyHeader({
                   </Link>
                 </li>
               ))}
+              <li className="mt-1 border-t border-white/10 pt-1">
+                {signedIn ? (
+                  <Link
+                    href="/admin"
+                    onClick={() => setOpen(false)}
+                    className="flex items-center gap-2 rounded-xl px-3 py-2.5 text-sm font-medium text-neutral-200 transition hover:bg-white/[0.08] hover:text-white"
+                  >
+                    <LayoutDashboard className="size-4" />
+                    Dashboard
+                  </Link>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={openLogin}
+                    className="flex w-full items-center gap-2 rounded-xl px-3 py-2.5 text-left text-sm font-medium text-neutral-200 transition hover:bg-white/[0.08] hover:text-white"
+                  >
+                    <LogIn className="size-4" />
+                    Log in
+                  </button>
+                )}
+              </li>
             </ul>
           </nav>
         )}
       </div>
+
+      {loginMounted && (
+        <LoginModal open={loginOpen} onOpenChange={setLoginOpen} />
+      )}
     </header>
   );
 }

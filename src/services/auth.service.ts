@@ -87,11 +87,14 @@ export const getNewAccessToken = (): Promise<string> => {
 
 let redirecting = false;
 
-/** The session can't be renewed: drop the tokens and open the login page, returning here after. */
+/**
+ * The session can't be renewed: drop the tokens. Inside the admin panel, also open the login page
+ * and come back here after; on public pages the visitor just ends up signed out.
+ */
 export const redirectToLogin = () => {
   clearAuthTokens();
   if (typeof window === "undefined" || redirecting) return;
-  if (window.location.pathname.startsWith("/auth/")) return;
+  if (!window.location.pathname.startsWith("/admin")) return;
 
   redirecting = true;
   const back = window.location.pathname + window.location.search;

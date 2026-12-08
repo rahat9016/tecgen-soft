@@ -16,6 +16,7 @@ export default function SignupForm({
   onSubmit,
   error,
   isPending = false,
+  onLoginClick,
 }: SignupFormProps) {
   const methods = useFormContext<SignupFormType>();
   const [showPassword, setShowPassword] = useState(false);
@@ -101,12 +102,22 @@ export default function SignupForm({
 
       <p className="mt-4 text-left text-sm text-[#BDBDBD]">
         Already have an account?{" "}
-        <Link
-          href="/auth/login"
-          className="text-primary-light font-medium underline"
-        >
-          Log in
-        </Link>
+        {onLoginClick ? (
+          <button
+            type="button"
+            onClick={onLoginClick}
+            className="text-primary-light font-medium underline"
+          >
+            Log in
+          </button>
+        ) : (
+          <Link
+            href="/auth/login"
+            className="text-primary-light font-medium underline"
+          >
+            Log in
+          </Link>
+        )}
       </p>
     </form>
   );
