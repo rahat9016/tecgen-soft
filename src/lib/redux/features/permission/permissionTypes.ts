@@ -1,4 +1,4 @@
 export interface IInitialState {
-  hasPermission: boolean;
-  adminOrganizationPermission: boolean;
+  /** Members of several organizations pick which one the admin panel works on. */
+  activeOrganizationId: string | null;
 }

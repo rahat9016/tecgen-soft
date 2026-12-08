@@ -1,18 +1,17 @@
 import * as Yup from "yup";
 
 export const signupSchema = Yup.object({
-  firstName: Yup.string().required("First name is required").min(1).max(120),
-  lastName: Yup.string().required("Last name is required").min(1).max(120),
+  firstName: Yup.string().trim().required("First name is required").max(120),
+  lastName: Yup.string().trim().required("Last name is required").max(120),
   email: Yup.string()
     .required("Email is required")
     .email("Invalid email address")
-    .min(5)
-    .max(100),
+    .max(255),
 
   password: Yup.string()
     .required("Password is required")
-    .min(6, "Password must be at least 8 characters")
-    .max(64),
+    .min(6, "Password must be at least 6 characters long")
+    .max(255, "Password must be at most 255 characters long"),
 
   rePassword: Yup.string()
     .required("Please confirm your password")

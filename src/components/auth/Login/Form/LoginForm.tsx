@@ -16,6 +16,7 @@ export default function LoginForm({
   onSubmit,
   error,
   isPending = false,
+  cooldown = 0,
 }: LoginFormProps) {
   const methods = useFormContext<LoginFormType>();
   const [showPassword, setShowPassword] = useState(false);
@@ -62,11 +63,15 @@ export default function LoginForm({
       </div>
 
       <Button
-        disabled={isPending}
+        disabled={isPending || cooldown > 0}
         type="submit"
         className="w-full mt-4 bg-primary hover:bg-primary/90 text-white"
       >
-        {isPending ? "Loading..." : "Sign in"}
+        {isPending
+          ? "Loading..."
+          : cooldown > 0
+            ? `Try again in ${cooldown}s`
+            : "Sign in"}
       </Button>
 
       <p className="mt-4 text-left text-sm text-[#BDBDBD]">

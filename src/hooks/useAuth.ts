@@ -1,54 +1,110 @@
-import { useMutation } from "@tanstack/react-query";
-import Cookies from "js-cookie";
-import { jwtDecode } from "jwt-decode";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { useRouter } from "next/navigation";
 import { toast } from "react-toastify";
-import { setUserId } from "../lib/redux/features/auth/authSlice";
+import { logoutUser, setUserId } from "../lib/redux/features/auth/authSlice";
+import { setActiveOrganization } from "../lib/redux/features/permission/permissionSlice";
 import { useAppDispatch } from "../lib/redux/hooks";
-import { authService } from "../services/auth";
+import { authService, permissionService } from "../services/auth";
+import {
+  clearAuthTokens,
+  getRefreshToken,
+  isLoggedIn,
+  storeAuthTokens,
+} from "../services/auth.service";
+import {
+  IChangePasswordPayload,
+  ILoginPayload,
+  IMyPermissions,
+  ISignupPayload,
+  IUserProfile,
+} from "../types/auth";
 import { IGenericErrorResponse } from "../types/common/common";
+import { ACTIVE_ORGANIZATION_KEY, authQueryKeys } from "./usePermissions";
 
-interface JwtPayload {
-  role?: string;
-  id?: string;
-  userId?: string;
-  sub?: string;
-}
-
-export const useAuth = (onSuccess?: (role: string) => void) => {
+/**
+ * Logs in, stores both tokens, then loads `/permissions/me` straight away (its `scope` decides the
+ * panel). `onSuccess` gets `null` when that second call failed; the admin layout loads it again.
+ */
+export const useAuth = (
+  onSuccess?: (permissions: IMyPermissions | null) => void
+) => {
   const dispatch = useAppDispatch();
+  const queryClient = useQueryClient();
 
-  return useMutation({
-    mutationFn: authService.login,
-    onSuccess: async (data) => {
-      console.log(data);
-      // Set accessToken & refreshToken as cookies
-      Cookies.set("accessToken", data.accessToken, { expires: 1 });
-      Cookies.set("refreshToken", data.refreshToken, { expires: 2 });
+  return useMutation<
+    IMyPermissions | null,
+    IGenericErrorResponse,
+    ILoginPayload
+  >({
+    mutationFn: async (credentials) => {
+      const data = await authService.login(credentials);
+      storeAuthTokens(data);
+      dispatch(setUserId(data.id));
 
-      // Decode role from JWT
-      let role = "user";
+      // Anything cached belongs to whoever was signed in before.
+      queryClient.removeQueries({ queryKey: authQueryKeys.all });
       try {
-        const decoded = jwtDecode<JwtPayload>(data.accessToken);
-        role = decoded.role || "user";
-        const userId = String(
-          decoded.id || decoded.userId || decoded.sub || ""
-        );
-
-        if (userId) {
-          dispatch(setUserId(userId));
-        }
+        return await queryClient.fetchQuery({
+          queryKey: authQueryKeys.myPermissions(),
+          queryFn: permissionService.getMyPermissions,
+        });
       } catch {
-        console.error("Failed to decode JWT");
-      }
-
-      toast.success(data.message || "Login successful");
-      if (onSuccess) {
-        onSuccess(role);
+        return null;
       }
     },
-    onError: (error: IGenericErrorResponse) => {
-      toast.error(error.message);
-      throw error;
+    onSuccess: (permissions) => {
+      toast.success("Logged in successfully");
+      onSuccess?.(permissions);
     },
   });
 };
+
+/** Creates an account. It has no role yet, so the panel shows "no access" until one is given. */
+export const useSignup = (onSuccess?: (user: IUserProfile) => void) =>
+  useMutation<IUserProfile, IGenericErrorResponse, ISignupPayload>({
+    mutationFn: authService.signup,
+    onSuccess: (user) => {
+      toast.success("Account created. Please log in.");
+      onSuccess?.(user);
+    },
+  });
+
+/** Revokes both tokens on the server when it can, then always clears them here. */
+export const useLogout = () => {
+  const dispatch = useAppDispatch();
+  const queryClient = useQueryClient();
+  const router = useRouter();
+
+  return useMutation({
+    mutationFn: async () => {
+      if (!isLoggedIn()) return;
+      try {
+        await authService.logout(getRefreshToken());
+      } catch {
+        // Token already dead or server unreachable: signing out here is still right.
+      }
+    },
+    onSettled: () => {
+      clearAuthTokens();
+      try {
+        localStorage.removeItem(ACTIVE_ORGANIZATION_KEY);
+      } catch {
+        // ignore
+      }
+      dispatch(logoutUser());
+      dispatch(setActiveOrganization(null));
+      queryClient.removeQueries({ queryKey: authQueryKeys.all });
+      toast.success("Logged out successfully");
+      router.replace("/auth/login");
+    },
+  });
+};
+
+export const useChangePassword = (onSuccess?: () => void) =>
+  useMutation<unknown, IGenericErrorResponse, IChangePasswordPayload>({
+    mutationFn: authService.changePassword,
+    onSuccess: () => {
+      toast.success("Password changed successfully");
+      onSuccess?.();
+    },
+  });

@@ -1,6 +1,5 @@
 import { createSlice } from "@reduxjs/toolkit";
 import { IInitialState } from "./authTypes";
-import { logout } from "@/src/services/auth.service";
 
 const initialState: IInitialState = {
   loading: false,
@@ -9,11 +8,7 @@ const initialState: IInitialState = {
     email: "",
     firstName: "",
     lastName: "",
-    phone: "",
-    profilePicture: "",
-    status: "",
-    isVerified: false,
-    role: "",
+    active: false,
   },
   data: [],
 };
@@ -22,8 +17,8 @@ const authSlice = createSlice({
   name: "auth",
   initialState,
   reducers: {
+    /** Clears the signed-in user. Use `useLogout` to end the session on the server too. */
     logoutUser: (state) => {
-      logout();
       state.userInformation = initialState.userInformation;
     },
     setLoading: (state, action) => {

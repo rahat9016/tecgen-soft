@@ -462,7 +462,6 @@ export const SOLUTIONS: Solution[] = [
     setup: "১ দিন",
     support: "Subscription চলাকালীন",
     image: "/solutions/turf-booking-desktop.webp",
-    demoHref: "/turf",
     features: [
       {
         title: "Live Slot Schedule",

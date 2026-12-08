@@ -17,12 +17,25 @@ export interface IMeta {
   total: number;
 }
 
+/** One entry of `errors[]` on a gateway 400: show `message` under the form field named `field`. */
+export type IFieldError = {
+  field: string;
+  code?: string;
+  message: string;
+};
+
 export type IGenericErrorResponse = {
+  /** HTTP status; 0 when the server could not be reached. */
   statusCode: number;
+  /** Gateway error code, e.g. `VALIDATION_FAILED`, `UNAUTHORIZED`, `FORBIDDEN`. */
+  code?: string;
   message: string;
   errorMessages: IGenericErrorMessage[];
+  /** Strings from the old API, `IFieldError` objects from the gateway. */
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   errors?: any[];
+  /** Seconds to wait, from the `Retry-After` header of a 429. */
+  retryAfter?: number;
 };
 
 export type IGenericErrorMessage = {

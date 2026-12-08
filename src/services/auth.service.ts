@@ -1,65 +1,99 @@
 import axios from "axios";
 import Cookies from "js-cookie";
-import { redirect } from "next/navigation";
 import { removeAuthCookies } from "../actions/cookiesAction";
-import { getBaseUrl } from "../config/envConfig";
-import { authKey } from "../constants/auth/storageKey";
-import { getFromLocalStorage, setToLocalStorage } from "../utils/local-storage";
-import { decodedToken } from "./jwt";
+import { gatewayURL } from "../config/envConfig";
+import { authKey, refreshTokenKey } from "../constants/auth/storageKey";
+import { IGenericErrorResponse } from "../types/common/common";
 
-export const storeUserInfo = ({ accessToken }: { accessToken: string }) => {
-  return setToLocalStorage(authKey, accessToken as string);
-};
+/** The gateway keeps a refresh token for 7 days; its cookie expires with it. */
+const REFRESH_TOKEN_DAYS = 7;
 
-export const getUserInfo = () => {
-  const authToken = getFromLocalStorage(authKey);
-  // console.log(authToken);
-  if (authToken) {
-    const decodedData = decodedToken(authToken);
-    return decodedData;
-  } else {
-    return "";
+const cookieOptions = (): Cookies.CookieAttributes => ({
+  path: "/",
+  sameSite: "lax",
+  secure:
+    typeof window !== "undefined" && window.location.protocol === "https:",
+});
+
+export const getAccessToken = () => Cookies.get(authKey);
+export const getRefreshToken = () => Cookies.get(refreshTokenKey);
+
+/** True while a token cookie is present. The server still decides whether it is valid. */
+export const isLoggedIn = () => !!getAccessToken() || !!getRefreshToken();
+
+export const storeAuthTokens = ({
+  accessToken,
+  refreshToken,
+}: {
+  accessToken: string;
+  refreshToken?: string;
+}) => {
+  // The access token lives 15 minutes on the server; a 401 triggers a refresh, so the cookie
+  // itself needs no expiry.
+  Cookies.set(authKey, accessToken, cookieOptions());
+  if (refreshToken) {
+    Cookies.set(refreshTokenKey, refreshToken, {
+      ...cookieOptions(),
+      expires: REFRESH_TOKEN_DAYS,
+    });
   }
 };
 
-export const isLoggedIn = () => {
-  const authToken = getFromLocalStorage(authKey);
-  return !!authToken;
+export const clearAuthTokens = () => {
+  Cookies.remove(authKey, { path: "/" });
+  Cookies.remove(refreshTokenKey, { path: "/" });
+  // Leftovers from the old login flow.
+  localStorage.removeItem(authKey);
+  removeAuthCookies().catch(() => undefined);
 };
 
-export const removeUserInfo = (key: string) => {
-  return localStorage.removeItem(key);
-};
+let refreshing: Promise<string> | null = null;
 
-export async function logout() {
-  // Remove all auth cookies (httpOnly + regular) via server action
-  await removeAuthCookies();
+/**
+ * Trades the refresh token for a new access token (the refresh token itself stays the same).
+ * Concurrent 401s share one request. Rejects with the gateway's error; a 4xx means the session
+ * is over.
+ */
+export const getNewAccessToken = (): Promise<string> => {
+  if (!refreshing) {
+    refreshing = (async () => {
+      const refreshToken = getRefreshToken();
+      if (!refreshToken) {
+        const error: IGenericErrorResponse = {
+          statusCode: 401,
+          message: "Session expired. Please log in again.",
+          errorMessages: [],
+        };
+        throw error;
+      }
 
-  // Remove user-specific information from localStorage
-  removeUserInfo("accessToken");
+      // Plain axios: this call must not go through the instance interceptors.
+      const response = await axios.post(
+        `${gatewayURL}/auth/refresh-token`,
+        { refreshToken },
+        { headers: { "Content-Type": "application/json" }, timeout: 60000 }
+      );
+      const accessToken: string | undefined = response.data?.data?.accessToken;
+      if (!accessToken) throw new Error("Refresh returned no access token");
 
-  // Redirect to the home page
-  redirect("/");
-}
-
-export const getNewAccessToken = async () => {
-  const refreshToken = Cookies.get("refreshToken");
-  console.log("refreshToken", refreshToken);
-  if (!refreshToken) {
-    throw new Error("Refresh token expired");
+      storeAuthTokens({ accessToken });
+      return accessToken;
+    })().finally(() => {
+      refreshing = null;
+    });
   }
+  return refreshing;
+};
 
-  const response = await axios.post(
-    `${getBaseUrl()}/auth/refresh-token`,
-    {
-      refreshToken: refreshToken,
-    },
-    {
-      headers: {
-        "Content-Type": "application/json",
-      },
-    }
-  );
+let redirecting = false;
 
-  return response.data;
+/** The session can't be renewed: drop the tokens and open the login page, returning here after. */
+export const redirectToLogin = () => {
+  clearAuthTokens();
+  if (typeof window === "undefined" || redirecting) return;
+  if (window.location.pathname.startsWith("/auth/")) return;
+
+  redirecting = true;
+  const back = window.location.pathname + window.location.search;
+  window.location.assign(`/auth/login?redirect=${encodeURIComponent(back)}`);
 };

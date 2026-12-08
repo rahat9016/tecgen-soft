@@ -1,45 +1,26 @@
-import { isAdminRole } from "@/src/utils/UserRoleEnum";
 import { NextRequest, NextResponse } from "next/server";
+import { authKey, refreshTokenKey } from "./constants/auth/storageKey";
 
-function decodeJwtPayload(token: string): Record<string, unknown> | null {
-  try {
-    const payload = token.split(".")[1];
-    const decoded = Buffer.from(payload, "base64").toString("utf-8");
-    return JSON.parse(decoded);
-  } catch {
-    return null;
-  }
-}
-
+/**
+ * Only checks that a session exists. What the user may see is decided in the admin layout from
+ * `GET /permissions/me`, and an expired access token is renewed with the refresh token on the
+ * first 401, so either cookie is enough here.
+ */
 export function proxy(request: NextRequest) {
-  const { pathname } = request.nextUrl;
-  const accessToken = request.cookies.get("accessToken")?.value;
+  const { pathname, search } = request.nextUrl;
+  const hasSession =
+    !!request.cookies.get(authKey)?.value ||
+    !!request.cookies.get(refreshTokenKey)?.value;
 
-  const decoded = accessToken ? decodeJwtPayload(accessToken) : null;
-  const role = (decoded?.role as string) ?? undefined;
-  const isAdmin = isAdminRole(role);
-
-  // Protect admin routes
-  if (pathname.startsWith("/admin")) {
-    if (!accessToken) {
-      const loginUrl = new URL("/auth/login", request.url);
-      loginUrl.searchParams.set("redirect", pathname);
-      return NextResponse.redirect(loginUrl);
-    }
-
-    if (!isAdmin) {
-      return NextResponse.redirect(new URL("/", request.url));
-    }
+  if (pathname.startsWith("/admin") && !hasSession) {
+    const loginUrl = new URL("/auth/login", request.url);
+    loginUrl.searchParams.set("redirect", pathname + search);
+    return NextResponse.redirect(loginUrl);
   }
 
-  // Redirect logged-in users away from auth pages
-  if (pathname.startsWith("/auth")) {
-    if (accessToken) {
-      if (isAdmin) {
-        return NextResponse.redirect(new URL("/admin", request.url));
-      }
-      return NextResponse.redirect(new URL("/", request.url));
-    }
+  // Signed-in users skip the login and signup pages.
+  if (pathname.startsWith("/auth") && hasSession) {
+    return NextResponse.redirect(new URL("/admin", request.url));
   }
 
   return NextResponse.next();

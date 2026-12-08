@@ -1,9 +1,9 @@
 "use client";
-import { usePost } from "@/src/hooks/usePost";
+import { useSignup } from "@/src/hooks/useAuth";
+import { applyServerErrors } from "@/src/utils/applyServerErrors";
 import { yupResolver } from "@hookform/resolvers/yup";
 import { useRouter } from "next/navigation";
 import { FormProvider, useForm } from "react-hook-form";
-import { toast } from "react-toastify";
 import SignupForm from "./Form/SignupForm";
 import { SignupFormType, signupSchema } from "./Schema";
 import SignupBanner from "./SignupBanner";
@@ -23,24 +23,32 @@ export default function SignupPage() {
   });
 
   const {
-    mutateAsync: signup,
+    mutate: signup,
     error,
-    reset,
     isPending,
-  } = usePost("/auth/register");
+  } = useSignup(() => {
+    methods.reset();
+    router.push("/auth/login");
+  });
 
   const onSubmit = (data: SignupFormType) => {
-    signup({
-      firstName: data.firstName,
-      lastName: data.lastName,
-      email: data.email,
-      password: data.password,
-    }).then(() => {
-      methods.reset();
-      reset();
-      router.push("/auth/login");
-      toast.success("User registered successfully");
-    });
+    signup(
+      {
+        firstName: data.firstName,
+        lastName: data.lastName,
+        email: data.email,
+        password: data.password,
+      },
+      {
+        onError: (err) =>
+          applyServerErrors(err, methods.setError, [
+            "firstName",
+            "lastName",
+            "email",
+            "password",
+          ]),
+      }
+    );
   };
 
   return (

@@ -1,24 +1,19 @@
-import { createSlice } from "@reduxjs/toolkit";
+import { createSlice, PayloadAction } from "@reduxjs/toolkit";
 import { IInitialState } from "./permissionTypes";
 
 const initialState: IInitialState = {
-  hasPermission: false,
-  adminOrganizationPermission: false,
+  activeOrganizationId: null,
 };
 
 const permissionSlice = createSlice({
-  name: "filtering",
+  name: "permission",
   initialState,
   reducers: {
-    setPermission: (state, action) => {
-      state.hasPermission = action.payload;
-    },
-    setAdminOrganizationPermission: (state, action) => {
-      state.adminOrganizationPermission = action.payload;
+    setActiveOrganization: (state, action: PayloadAction<string | null>) => {
+      state.activeOrganizationId = action.payload;
     },
   },
 });
 
-export const { setPermission, setAdminOrganizationPermission } =
-  permissionSlice.actions;
+export const { setActiveOrganization } = permissionSlice.actions;
 export default permissionSlice.reducer;
