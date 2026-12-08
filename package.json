@@ -4,13 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "dev:sqa": "dotenv -e .env.sqa -- next dev",
-    "dev:uat": "dotenv -e .env.uat -- next dev",
-    "dev:prod": "dotenv -e .env.prod -- next dev",
     "build": "next build",
-    "build:sqa": "dotenv -e .env.sqa -- next build",
-    "build:uat": "dotenv -e .env.uat -- next build",
-    "build:prod": "dotenv -e .env.prod -- next build",
     "start": "next start",
     "lint": "eslint . --ext .ts,.tsx",
     "format": "prettier --write .",

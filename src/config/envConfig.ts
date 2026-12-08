@@ -11,10 +11,3 @@ export const getBaseUrl = (): string => {
 export const gatewayURL = `${(
   process.env.NEXT_PUBLIC_GATEWAY_URL || "http://localhost:8000"
 ).replace(/\/+$/, "")}/api/v1`;
-
-// External apps (separate deployments)
-export const appointmentURL =
-  process.env.NEXT_PUBLIC_APPOINTMENT_URL || "http://192.168.0.21:4067/";
-
-export const reportURL =
-  process.env.NEXT_PUBLIC_REPORT_URL || "http://192.168.0.21:4068/";

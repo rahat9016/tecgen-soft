@@ -23,8 +23,13 @@ COPY --from=deps /app/node_modules ./node_modules
 COPY . .
 
 # NEXT_PUBLIC_* must be present at BUILD time (baked into the bundle).
+# `.env` is not copied in (see .dockerignore); docker compose passes these from it.
 ARG NEXT_PUBLIC_API_BASE_URL
+ARG NEXT_PUBLIC_GATEWAY_URL
+ARG NEXT_PUBLIC_BASE_URL
 ENV NEXT_PUBLIC_API_BASE_URL=${NEXT_PUBLIC_API_BASE_URL}
+ENV NEXT_PUBLIC_GATEWAY_URL=${NEXT_PUBLIC_GATEWAY_URL}
+ENV NEXT_PUBLIC_BASE_URL=${NEXT_PUBLIC_BASE_URL}
 
 RUN npm run build
 

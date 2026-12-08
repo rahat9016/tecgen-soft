@@ -13,13 +13,30 @@ npm run dev          # http://localhost:3000
 | Script | What it does |
 | --- | --- |
 | `npm run dev` | Dev server using `.env` |
-| `npm run dev:sqa` / `dev:uat` / `dev:prod` | Dev server with that environment file |
-| `npm run build` (`build:sqa` / `build:uat` / `build:prod`) | Production build (`output: "standalone"`) |
+| `npm run build` | Production build (`output: "standalone"`) |
 | `npm start` | Serve the production build |
 | `npm run lint` / `npm run format` | ESLint / Prettier |
 
-Environment variables (see `.env*`): `NEXT_PUBLIC_API_BASE_URL`, `NEXT_PUBLIC_BASE_URL`,
-`NEXT_PUBLIC_APPOINTMENT_URL`, `NEXT_PUBLIC_REPORT_URL`.
+All settings live in one file, `.env`:
+
+| Variable | Used for |
+| --- | --- |
+| `NEXT_PUBLIC_API_BASE_URL` | Old API: blog admin and the public `/blog` pages |
+| `NEXT_PUBLIC_GATEWAY_URL` | API gateway (no `/api/v1` suffix): admin login, signup, profile, permissions |
+| `NEXT_PUBLIC_BASE_URL` | Public site origin (see below) |
+| `HOST_PORT` | Port docker compose publishes the app on (default `3000`) |
+
+`NEXT_PUBLIC_*` values are baked in at build time; change them, then rebuild.
+
+### Docker
+
+```bash
+docker compose up --build -d     # http://localhost:${HOST_PORT}
+```
+
+Compose reads `.env` for the image's build args and for the container's runtime environment.
+Inside the container `localhost` is the container itself, so point the API URLs at real hostnames
+(not `localhost`) when the server side needs to reach them.
 
 `NEXT_PUBLIC_BASE_URL` is the public origin of the deployed site (e.g. `https://example.com`, no trailing
 slash). It is read at build time for canonical URLs, Open Graph URLs, `sitemap.xml` and JSON-LD; without
