@@ -16,7 +16,7 @@ const poppins = Poppins({
   display: "swap",
 });
 
-// Bangla text (turf and hotel Bangla modes). Poppins has no Bengali glyphs, so the browser falls back to
+// Bangla text (agency copy). Poppins has no Bengali glyphs, so the browser falls back to
 // Hind Siliguri — made to pair with Poppins. Bengali subset only and not preloaded: it downloads only
 // when a page actually shows Bangla.
 const bangla = Hind_Siliguri({

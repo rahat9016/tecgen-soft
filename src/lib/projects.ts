@@ -58,40 +58,6 @@ export const PROJECTS: Project[] = [
       "Order Management",
     ],
   },
-  {
-    slug: "hotel-booking-demo",
-    name: "Hotel Booking Management",
-    category: "Hotel Booking",
-    description:
-      "Room browsing, booking ও admin management সহ হোটেল/রিসোর্ট বুকিং সিস্টেম।",
-    image: "/hotel-management.webp",
-    solutionSlug: "hotel-booking",
-    status: "Demo Project",
-    liveHref: "/hotel-management",
-    gallery: [
-      {
-        label: "Homepage",
-        image: "/hotel-management.webp",
-        href: "/hotel-management",
-        width: 1920,
-        height: 2835,
-      },
-      {
-        label: "Room Details",
-        image: "/hotel-detail.webp",
-        href: "/hotel-management/rooms/deluxe-sea-view",
-        width: 1440,
-        height: 900,
-      },
-    ],
-    journey: [
-      "Browse Rooms",
-      "View Room Details",
-      "Select Dates",
-      "Booking & Payment",
-      "Booking Management",
-    ],
-  },
 ];
 
 export function getProject(slug: string) {

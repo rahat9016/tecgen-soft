@@ -206,15 +206,6 @@
   }
 }
 
-@keyframes hero-progress {
-  from {
-    transform: scaleX(0);
-  }
-  to {
-    transform: scaleX(1);
-  }
-}
-
 @keyframes marquee-reverse {
   0% {
     transform: translateX(-50%);
@@ -460,43 +451,6 @@ section[id] {
     box-shadow:
       inset 0 1px 0 0 rgb(255 255 255 / 0.12),
       0 30px 60px -24px rgb(0 0 0 / 0.65);
-  }
-}
-
-/* Payments money cards: on hover, an animated SVG backdrop behind each icon — a turning dashed ring and soft ripples. */
-@keyframes tw-spin {
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-@keyframes tw-ripple {
-  0% {
-    opacity: 0.28;
-    transform: scale(0.55);
-  }
-  100% {
-    opacity: 0;
-    transform: scale(1.15);
-  }
-}
-
-/* Still until the card is hovered (or focused within), then the backdrop comes alive. */
-.tw-spin,
-.tw-ripple {
-  transform-box: fill-box;
-  transform-origin: center;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .group:hover .tw-spin,
-  .group:focus-within .tw-spin {
-    animation: tw-spin 6s linear infinite;
-  }
-
-  .group:hover .tw-ripple,
-  .group:focus-within .tw-ripple {
-    animation: tw-ripple 1.8s ease-out infinite;
   }
 }
 

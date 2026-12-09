@@ -81,8 +81,7 @@ export const SOLUTIONS: Solution[] = [
     priceNote: "/মাস · শুরুতে কোনো টাকা লাগবে না",
     setup: "১ দিন",
     support: "Subscription চলাকালীন",
-    image: "/hotel-management.webp",
-    demoHref: "/hotel-management",
+    image: "/solutions/hotel-booking-desktop.webp",
     features: [
       {
         title: "Room Management",

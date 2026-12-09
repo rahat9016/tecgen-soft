@@ -14,7 +14,6 @@ export default function robots(): MetadataRoute.Robots {
         "/admin",
         "/auth/",
         "/gadgets/admin",
-        "/hotel-management/admin",
       ],
     },
     sitemap: SITE_URL ? `${SITE_URL}/sitemap.xml` : undefined,
